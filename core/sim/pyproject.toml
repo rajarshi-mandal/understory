@@ -1,0 +1,28 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "understory-sim"
+version = "0.1.0"
+description = "Understory spread-simulation core: stage-structured IDE and town-graph SI (C++20, pybind11)"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24"]
+
+[tool.scikit-build]
+cmake.version = ">=3.24"
+cmake.build-type = "Release"
+build-dir = "build/python-{wheel_tag}"
+wheel.packages = ["python/understory_sim"]
+sdist.include = ["third_party/pocketfft/*"]
+
+[tool.uv]
+cache-keys = [
+  { file = "pyproject.toml" },
+  { file = "CMakeLists.txt" },
+  { file = "include/**" },
+  { file = "src/**" },
+  { file = "python/module.cpp" },
+  { file = "python/understory_sim/**" },
+  { file = "species_params.json" },
+]

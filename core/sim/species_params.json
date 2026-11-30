@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "title": "Understory local spread model: species parameters",
+  "description": "Life-history and dispersal parameters for the stage-structured stochastic integrodifference model in core/sim (see README.md). Every parameter is {value, range, units, basis, uncertain, sources, note}. basis: measured = taken from field or experimental data; derived = arithmetic on measured values; expert_judgment = no direct measurement, value chosen within the evidence described in the note. 'via X' in a note means the number comes from review X and the primary source was not seen. Cells are 2 m x 2 m (4 m2).",
+  "references": {
+    "bimova2003": "Bímová K, Mandák B, Pyšek P (2003) Experimental study of vegetative regeneration in four invasive Reynoutria taxa (Polygonaceae). Plant Ecology 166:1-11. doi:10.1023/A:1023299101998",
+    "brand2012": "Brand MH, Lubell JD, Lehrer JM (2012) Fecundity of winged euonymus cultivars and their ability to invade various natural environments. HortScience 47:1029-1033. doi:10.21273/HORTSCI.47.8.1029",
+    "brock1995": "Brock JH (1995) Technical note: standing crop of Reynoutria japonica in the autumn of 1991 in the United Kingdom. Preslia 66 (1994):337-343.",
+    "burch_zedaker2003": "Burch PL, Zedaker SM (2003) Removing the invasive tree Ailanthus altissima and restoring natural cover. Journal of Arboriculture 29:18-24. doi:10.48044/jauf.2003.003",
+    "chuman2015": "Chuman M et al. (2015) Expansion of an invasive species, Ailanthus altissima, at a regional scale in Japan. Journal of Ecology and Environment 38:47-56. doi:10.5141/ecoenv.2015.005",
+    "clark1999": "Clark JS, Silman M, Kern R, Macklin E, HilleRisLambers J (1999) Seed dispersal near and far: patterns across temperate and tropical forests. Ecology 80:1475-1494. doi:10.1890/0012-9658(1999)080[1475:SDNAFP]2.0.CO;2",
+    "colleran_goodall2014": "Colleran BP, Goodall KE (2014) In situ growth and rapid response management of flood-dispersed Japanese knotweed (Fallopia japonica). Invasive Plant Science and Management 7:84-92. doi:10.1614/IPSM-D-13-00027.1",
+    "colleran_goodall2015": "Colleran BP, Goodall KE (2015) Extending the timeframe for rapid response and best management practices of flood-dispersed Japanese knotweed (Fallopia japonica). Invasive Plant Science and Management 8:250-253. doi:10.1614/IPSM-D-14-00046.1",
+    "constan_nava2010": "Constán-Nava S, Bonet A, Pastor E, Lledó MJ (2010) Long-term control of the invasive tree Ailanthus altissima: insights from Mediterranean protected forests. Forest Ecology and Management 260:1058-1064. doi:10.1016/j.foreco.2010.06.030",
+    "dauer_jongejans2013": "Dauer JT, Jongejans E (2013) Elucidating the population dynamics of Japanese knotweed using integral projection models. PLoS ONE 8:e75181. doi:10.1371/journal.pone.0075181",
+    "delbart2012": "Delbart E, Mahy G, Weickmans B, Henriet F, Crémer S, Pieret N, Vanderhoeven S, Monty A (2012) Can land managers control Japanese knotweed? Lessons from control tests in Belgium. Environmental Management 50:1089-1097. doi:10.1007/s00267-012-9945-z",
+    "duquette2016": "Duquette M-C, Compérot A, Hayes LF, Pagola C, Belzile F, Dubé J, Lavoie C (2016) From the source to the outlet: understanding the distribution of invasive knotweeds along a North American river. River Research and Applications 32:958-966. doi:10.1002/rra.2914",
+    "ellsworth2004a": "Ellsworth JW, Harrington RA, Fownes JH (2004) Seedling emergence, growth, and allocation of Oriental bittersweet: effects of seed input, seed bank, and forest floor litter. Forest Ecology and Management 190:255-264. doi:10.1016/j.foreco.2003.10.015",
+    "ellsworth2004b": "Ellsworth JW, Harrington RA, Fownes JH (2004) Survival, growth and gas exchange of Celastrus orbiculatus seedlings in sun and shade. American Midland Naturalist 151:233-240. doi:10.1674/0003-0031(2004)151[0233:SGAGEO]2.0.CO;2",
+    "fennell2018": "Fennell M, Wade M, Bacon KL (2018) Japanese knotweed (Fallopia japonica): an analysis of capacity to cause structural damage (compared to other plants) and typical rhizome extension. PeerJ 6:e5246. doi:10.7717/peerj.5246",
+    "forman_kesseli2003": "Forman J, Kesseli RV (2003) Sexual reproduction in the invasive species Fallopia japonica (Polygonaceae). American Journal of Botany 90:586-592. doi:10.3732/ajb.90.4.586",
+    "fryer2009": "Fryer JL (2009) Euonymus alatus. In: Fire Effects Information System. USDA Forest Service, Rocky Mountain Research Station, Fire Sciences Laboratory.",
+    "fryer2011": "Fryer JL (2011) Celastrus orbiculatus. In: Fire Effects Information System. USDA Forest Service, Rocky Mountain Research Station, Fire Sciences Laboratory. doi:10.2737/feis-species-review-celorb",
+    "grimsby2007": "Grimsby JL, Tsirelson D, Gammon MA, Kesseli R (2007) Genetic diversity and clonal vs. sexual reproduction in Fallopia spp. (Polygonaceae). American Journal of Botany 94:957-964. doi:10.3732/ajb.94.6.957",
+    "huebner2018": "Huebner CD, Regula AE, McGill DW (2018) Germination, survival, and early growth of three invasive plants in response to five forest management regimes common to US northeastern deciduous forests. Forest Ecology and Management 425:100-118. doi:10.1016/j.foreco.2018.05.037",
+    "huebner_wickert2025": "Huebner CD, Wickert K (2025) Ailanthus (Ailanthus altissima). In: The Silvics of North America. USDA Forest Service. doi:10.2737/sna.ailanthus.altissima",
+    "jones2018": "Jones D, Bruce G, Fowler MS, Law-Cooper R, Graham I, Abel A, Street-Perrott FA, Eastwood D (2018) Optimising physiochemical control of invasive Japanese knotweed. Biological Invasions 20:2091-2105. doi:10.1007/s10530-018-1684-5",
+    "jordano2007": "Jordano P, García C, Godoy JA, García-Castaño JL (2007) Differential contribution of frugivores to complex seed dispersal patterns. Proceedings of the National Academy of Sciences 104:3278-3282. doi:10.1073/pnas.0606793104",
+    "kaproth_mcgraw2008": "Kaproth MA, McGraw JB (2008) Seed viability and dispersal of the wind-dispersed invasive Ailanthus altissima in aqueous environments. Forest Science 54:490-496. doi:10.1093/forestscience/54.5.490",
+    "kowarik1995": "Kowarik I (1995) Clonal growth in Ailanthus altissima on a natural site in West Virginia. Journal of Vegetation Science 6:853-856. doi:10.2307/3236399",
+    "kowarik_vonderlippe2011": "Kowarik I, von der Lippe M (2011) Secondary wind dispersal enhances long-distance dispersal of an invasive species in urban road corridors. NeoBiota 9:49-70. doi:10.3897/neobiota.9.1469",
+    "lafleur2009": "LaFleur N, Rubega MA, Parent J (2009) Does frugivory by European starlings (Sturnus vulgaris) facilitate germination in invasive plants? Journal of the Torrey Botanical Society 136:332-341. doi:10.3159/08-RA-111.1",
+    "landenberger2007": "Landenberger RE, Kota NL, McGraw JB (2007) Seed dispersal of the non-native invasive tree Ailanthus altissima into contrasting environments. Plant Ecology 192:55-70. doi:10.1007/s11258-006-9226-0",
+    "lawson2021": "Lawson JW, Fennell M, Smith MW, Bacon KL (2021) Regeneration and growth in crowns and rhizome fragments of Japanese knotweed (Reynoutria japonica) and desiccation as a potential control strategy. PeerJ 9:e11783. doi:10.7717/peerj.11783",
+    "martin2010": "Martin PH, Canham CD, Kobe RK (2010) Divergence from the growth-survival trade-off and extreme high growth rates drive patterns of exotic tree invasions in closed-canopy forests. Journal of Ecology 98:778-789. doi:10.1111/j.1365-2745.2010.01666.x",
+    "martin_canham2010": "Martin PH, Canham CD (2010) Dispersal and recruitment limitation in native versus exotic tree species: life-history strategies and Janzen-Connell effects. Oikos 119:807-824. doi:10.1111/j.1600-0706.2009.17941.x",
+    "merow2011": "Merow C, LaFleur N, Silander JA Jr, Wilson AM, Rubega M (2011) Developing dynamic mechanistic species distribution models: predicting bird-mediated spread of invasive plants across northeastern North America. American Naturalist 178:30-43. doi:10.1086/660295",
+    "miller1990": "Miller JH (1990) Ailanthus altissima (Mill.) Swingle. In: Burns RM, Honkala BH (eds) Silvics of North America, Vol. 2, Hardwoods. Agriculture Handbook 654, USDA Forest Service, pp. 101-104.",
+    "pavlovic2016": "Pavlovic NB, Leicht-Young SA, Grundel R (2016) Oriental bittersweet (Celastrus orbiculatus): spreading by fire. Forest Ecology and Management 364:183-194. doi:10.1016/j.foreco.2015.12.036",
+    "phillips2017": "Phillips SJ, Anderson RP, Dudík M, Schapire RE, Blair ME (2017) Opening the black box: an open-source release of Maxent. Ecography 40:887-893. doi:10.1111/ecog.03049",
+    "pile_knapp2022": "Pile Knapp LS et al. (2022) Controlling an invasive tree with a native fungus: inoculating Ailanthus altissima (tree-of-heaven) with Verticillium nonalfalfae in highly disturbed Appalachian forests of Ohio. Journal of Forestry 120:558-574. doi:10.1093/jofore/fvac013",
+    "rebbeck_jolliff2018": "Rebbeck J, Jolliff J (2018) How long do seeds of the invasive tree, Ailanthus altissima remain viable? Forest Ecology and Management 429:175-179. doi:10.1016/j.foreco.2018.07.001",
+    "smith2007": "Smith JMD, Ward JP, Child LE, Owen MR (2007) A simulation model of rhizome networks for Fallopia japonica (Japanese knotweed) in the United Kingdom. Ecological Modelling 200:421-432. doi:10.1016/j.ecolmodel.2006.08.004",
+    "understory_sdm2026": "Understory research/habitat (2026) Learned habitat suitability for Oriental bittersweet, burning bush, knotweed and tree of heaven in Lexington, MA: MaxEnt and monotone boosted-tree ensemble fitted to 22,271 iNaturalist vascular-plant records with target-group background, validated by 500 m spatial-block cross-validation. data/processed/lexington/habitat_sdm/model_card.json (2026-10-13).",
+    "vanclef_stiles2001": "Van Clef M, Stiles EW (2001) Seed longevity in three pairs of native and non-native congeners: assessing invasive potential. Northeastern Naturalist 8:301-310. doi:10.1656/1092-6194(2001)008[0301:SLITPO]2.0.CO;2",
+    "wickert2017": "Wickert KL, O'Neal ES, Davis DD, Kasson MT (2017) Seed production, viability, and reproductive limits of the invasive Ailanthus altissima (tree-of-heaven) within invaded environments. Forests 8:226. doi:10.3390/f8070226",
+    "zaya2021": "Zaya DN, Leicht-Young SA, Pavlovic NB, Ashley MV (2021) Heterospecific pollination by an invasive congener threatens the native American bittersweet, Celastrus scandens. PLoS ONE 16:e0248635. doi:10.1371/journal.pone.0248635"
+  },
+  "species": {
+    "oriental_bittersweet": {
+      "scientific_name": "Celastrus orbiculatus",
+      "habitat": {
+        "sdm_reference_suitability": {"value": 0.639, "range": [0.612, 0.661], "units": "SDM cloglog index", "basis": "derived", "uncertain": true, "sources": ["understory_sdm2026", "phillips2017"],
+          "note": "Median out-of-fold ensemble suitability at the 204 recorded presence sites (spatial-block CV; range = interquartile range). This is typical occupied habitat, where the cited demographic and expansion rates were measured, so establishment there is fully suitable: h = min(1, r(s)/r(s_ref)) with r(s) = -ln(1 - s), the relative occurrence rate implied by the cloglog output (Phillips et al. 2017). Bittersweet's learned surface is nearly flat (0.63 +- 0.05; spatial-CV AUC 0.54), so the multiplier is close to 1 everywhere: no habitat preference is detectable relative to where plants are recorded."}
+      },
+      "demography": {
+        "years_to_maturity": {"value": 4, "range": [2, 10], "units": "years", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2011"],
+          "note": "No field measurement of age at first fruiting. Greenhouse plants flowered in year 2 (Wyman 1950, via Fryer 2011) and forest vines fruit sparsely until they reach the canopy: 3-5 yr in open or edge habitat, 6-10 yr in shade."},
+        "fecundity": {"value": 1500, "range": [300, 6000], "units": "viable seeds per adult per year", "basis": "derived", "uncertain": true, "sources": ["zaya2021", "fryer2011", "ellsworth2004a"],
+          "note": "Female vines bore 13,100 +- 4,700 flowers with ~11% fruit set, ~1,400 fruits (Zaya et al. 2021); at 3-6 seeds per fruit and 0.66 viability, 2,800-5,900 viable seeds per large female. Halved because plants are male or female, and lowered for smaller vines. At the cell cap this gives <= 750 seeds/m2/yr under a fully invaded cell, within the 13-826 seeds/m2 measured across Massachusetts sites (via Fryer 2011; 168 seeds/m2 in Ellsworth et al. 2004a)."},
+        "seedling_survival": {"value": 0.2, "range": [0.05, 0.5], "units": "probability, age 0 to 1", "basis": "measured", "uncertain": true, "sources": ["ellsworth2004a", "fryer2011"],
+          "note": "0-88% (mean 17%) of field-germinated Massachusetts seedlings survived their first year (Ellsworth et al. 2004a, via Fryer 2011)."},
+        "juvenile_survival": {"value": 0.85, "range": [0.75, 0.96], "units": "probability per year", "basis": "measured", "uncertain": false, "sources": ["ellsworth2004b"],
+          "note": "Planted seedlings survived their second season at 76% under 2% of full sun and 96% under 28% (Ellsworth et al. 2004b)."},
+        "adult_survival": {"value": 0.97, "range": [0.9, 0.99], "units": "probability per year", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2011"],
+          "note": "No adult survival data; established vines in West Virginia were 8-23 years old (via Fryer 2011)."},
+        "max_density_per_m2": {"value": 0.5, "range": [0.25, 1.0], "units": "established plants per m2", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2011"],
+          "note": "The cap applies to every stage, so it is set by the density of reproductive canopy vines (1-4 per 4 m2 cell), not by total stem density (32-110 stems/m2 including suckers and seedlings; Kordecki 2004, via Fryer 2011)."},
+        "resprout_probability": {"value": 0.9, "range": [0.85, 0.95], "units": "probability, cut adult", "basis": "expert_judgment", "uncertain": true, "sources": ["pavlovic2016"],
+          "note": "Cut vines resprout and sucker vigorously: cutting plus spring burning raised stem density ~300%, resprouting rose with stem diameter, and summer cutting cut root reserves by only 50-75% (Pavlovic et al. 2016). No per-stem probability is published."},
+        "resprout_probability_young": {"value": 0.2, "range": [0.1, 0.3], "units": "probability, hand-pulled seedling or juvenile", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2011"],
+          "note": "Young plants pulled with their roots regrow only from root fragments left in the soil."},
+        "resprout_probability_treated": {"value": 0.3, "range": [0.1, 0.5], "units": "probability, herbicide-treated plant", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2011"],
+          "note": "Cut-stem treatment: vines cut about 5 cm above the root crown and the stumps painted with triclopyr or glyphosate (foliar triclopyr on low growth). The FEIS review reports that cut-stem or foliar triclopyr and glyphosate control Oriental bittersweet but that a second treatment may be needed for sprouts, and that one late- (early-) season herbicide treatment in Massachusetts lowered its cover by 73% (50%) against untreated plots. No per-stem regrowth rate is published; 0.3 matches the cover that remained."}
+      },
+      "dispersal": [
+        {
+          "channel": "seed",
+          "establishment_probability": {"value": 0.4, "range": [0.1, 0.9], "units": "per viable seed", "basis": "derived", "uncertain": true, "sources": ["ellsworth2004a", "vanclef_stiles2001"],
+            "note": "In a Massachusetts hardwood understory, seedlings per seed were 0.61 against 0.66 viability, so ~0.9 of viable seeds emerged; intact leaf litter cut emergence below 20% in the greenhouse (Ellsworth et al. 2004a). Discounted for seed predation and litter. The seed bank lasts about 1 yr (Van Clef & Stiles 2001), so the model keeps none."},
+          "kernel": {
+            "components": [
+              {"role": "beneath_parent", "family": "exponential",
+                "weight": {"value": 0.25, "range": [0.1, 0.5], "units": "fraction of seeds", "basis": "measured", "uncertain": true, "sources": ["fryer2011"],
+                  "note": "24% of fruits fall beneath the parent plant (North Carolina, via Fryer 2011)."},
+                "mean_distance_m": {"value": 2, "range": [1, 4], "units": "m", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2011"],
+                  "note": "Fruit dropping within the crown of the host tree."}},
+              {"role": "bird", "family": "2dt",
+                "weight": {"value": 0.75, "range": [0.5, 0.9], "units": "fraction of seeds", "basis": "derived", "uncertain": true, "sources": ["fryer2011"],
+                  "note": "The remainder after fruit falling beneath the parent."},
+                "median_distance_m": {"value": 80, "range": [30, 150], "units": "m", "basis": "derived", "uncertain": true, "sources": ["jordano2007", "lafleur2009", "fryer2011"],
+                  "note": "In DNA-traced seeds of a Spanish cherry, medium-sized birds moved 50% of seeds more than 110 m and small birds 50% less than 51 m (Jordano et al. 2007); bittersweet is eaten by European starlings, a medium-sized bird (LaFleur et al. 2009). Bird-sown bittersweet recruits averaged 131 m from the nearest source (Robinson & Handel 1993, via Fryer 2011)."},
+                "shape": {"value": 0.85, "range": [0.6, 1.0], "units": "2Dt p", "basis": "derived", "uncertain": true, "sources": ["clark1999", "merow2011", "lafleur2009"],
+                  "note": "Seed-trap fit for bird-dispersed flowering dogwood: p = 0.61 (Clark et al. 1999). p <= 1 gives the heavy tail that carries long-distance dispersal: with these values 0.8% of all seeds travel beyond 1 km. Starlings drive regional spread of this vine (Merow et al. 2011); they retained seeds 43 +- 20 min and destroyed under 20% (LaFleur et al. 2009)."}}
+            ]
+          }
+        },
+        {
+          "channel": "root_suckers",
+          "clonal": true,
+          "propagules_per_adult": {"value": 3, "range": [2, 6], "units": "new shoots per established plant per year", "basis": "derived", "uncertain": true, "sources": ["fryer2011"],
+            "note": "Calibrated so that a clone in fully suitable habitat advances 1.0 m/yr (0.7-1.8 m/yr across the range; README, calibration). A 0.06-ha Connecticut patch went from 5% to 100% cover in 5 yr, i.e. at most ~2 m/yr of edge spread (Patterson 1973, via Fryer 2011)."},
+          "establishment_probability": {"value": 0.5, "range": [0.2, 0.9], "units": "per new shoot", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2011"],
+            "note": "Root suckers are fed by the parent root system; no survival data."},
+          "kernel": {
+            "components": [
+              {"family": "exponential",
+                "mean_distance_m": {"value": 1.5, "range": [0.5, 3], "units": "m", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2011"],
+                  "note": "No root-sucker distances are published."}}
+            ],
+            "max_distance_m": {"value": 6, "range": [3, 10], "units": "m", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2011"],
+              "note": "Lateral roots of a single season's growth; no measurements."}
+          }
+        }
+      ]
+    },
+    "burning_bush": {
+      "scientific_name": "Euonymus alatus",
+      "habitat": {
+        "sdm_reference_suitability": {"value": 0.683, "range": [0.5, 0.765], "units": "SDM cloglog index", "basis": "derived", "uncertain": true, "sources": ["understory_sdm2026", "phillips2017"],
+          "note": "Median out-of-fold ensemble suitability at the 176 recorded presence sites (spatial-block CV; range = interquartile range). This is typical occupied habitat, where the cited demographic and expansion rates were measured, so establishment there is fully suitable: h = min(1, r(s)/r(s_ref)) with r(s) = -ln(1 - s), the relative occurrence rate implied by the cloglog output (Phillips et al. 2017). Spatial-CV AUC 0.70 (rules 0.65)."}
+      },
+      "demography": {
+        "years_to_maturity": {"value": 6, "range": [4, 15], "units": "years", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2009"],
+          "note": "No data. In New Hampshire forests fruit was on taller, older plants (Johnson 2013, MS thesis). 5-8 yr in the open, 8-15 yr in shade."},
+        "fecundity": {"value": 2400, "range": [980, 6100], "units": "viable seeds per adult per year", "basis": "measured", "uncertain": true, "sources": ["brand2012"],
+          "note": "981-6,090 seeds per plant across 9 cultivars in a Connecticut field planting (Brand et al. 2012); geometric mean. Open-grown cultivars; wild understory shrubs likely produce fewer."},
+        "seedling_survival": {"value": 0.7, "range": [0.4, 0.85], "units": "probability, age 0 to 1", "basis": "measured", "uncertain": true, "sources": ["brand2012"],
+          "note": "First-year survival >= 77% in dry woods and >= 55% in pine woods (Brand et al. 2012). Their establishment rates already include early survival, so this is applied as overwinter survival of established seedlings and may overlap."},
+        "juvenile_survival": {"value": 0.85, "range": [0.8, 0.9], "units": "probability per year", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2009"],
+          "note": "No data; a shade-tolerant shrub that persists in closed forest understory (Fryer 2009)."},
+        "adult_survival": {"value": 0.97, "range": [0.95, 0.98], "units": "probability per year", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2009"],
+          "note": "No data; long-lived shrub."},
+        "max_density_per_m2": {"value": 0.5, "range": [0.25, 0.75], "units": "established plants per m2", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2009"],
+          "note": "1-3 adult shrubs per 4 m2 cell. An invaded, unsaturated Illinois hill prairie held 7,809 stems/ha (Behnke & Ebinger 1989, via Fryer 2009)."},
+        "resprout_probability": {"value": 0.8, "range": [0.7, 0.9], "units": "probability, cut adult", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2009"],
+          "note": "No quantitative study; larger cut plants are likely to sprout unless the stumps are removed or treated with herbicide (Fryer 2009)."},
+        "resprout_probability_young": {"value": 0.1, "range": [0.05, 0.15], "units": "probability, hand-pulled seedling or juvenile", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2009"],
+          "note": "Seedlings and small plants pull out with their roots."},
+        "resprout_probability_treated": {"value": 0.2, "range": [0.05, 0.5], "units": "probability, herbicide-treated plant", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2009"],
+          "note": "Cut-stump treatment: stems cut and the stumps painted with glyphosate (or triclopyr). The FEIS review reports that glyphosate on cut stumps helps prevent stump sprouting, while plants also sprout from the root crown after herbicide top-kill; it gives no rates."}
+      },
+      "dispersal": [
+        {
+          "channel": "seed",
+          "establishment_probability": {"value": 0.15, "range": [0.05, 0.4], "units": "per viable seed", "basis": "measured", "uncertain": true, "sources": ["brand2012"],
+            "note": "Sown seed established at 6.5-42.5% in dry deciduous woods (mostly >40% in a second trial) and barely in meadow, woods edge or moist woods (Brand et al. 2012); the habitat-suitability layer carries that contrast."},
+          "kernel": {
+            "components": [
+              {"role": "beneath_parent", "family": "exponential",
+                "weight": {"value": 0.4, "range": [0.3, 0.5], "units": "fraction of seeds", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2009"],
+                  "note": "No distance data for E. alatus; dense seedling carpets form beneath fruiting shrubs."},
+                "mean_distance_m": {"value": 1.5, "range": [1, 3], "units": "m", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2009"],
+                  "note": "Within the crown of the parent shrub."}},
+              {"role": "bird", "family": "2dt",
+                "weight": {"value": 0.6, "range": [0.5, 0.7], "units": "fraction of seeds", "basis": "expert_judgment", "uncertain": true, "sources": ["fryer2009"],
+                  "note": "The remainder after seed falling beneath the parent."},
+                "median_distance_m": {"value": 80, "range": [30, 150], "units": "m", "basis": "expert_judgment", "uncertain": true, "sources": ["jordano2007"],
+                  "note": "Reused from the bittersweet bird kernel: medium-sized birds moved 50% of seeds more than 110 m (Jordano et al. 2007)."},
+                "shape": {"value": 0.85, "range": [0.6, 1.0], "units": "2Dt p", "basis": "expert_judgment", "uncertain": true, "sources": ["clark1999"],
+                  "note": "Reused from bittersweet; bird-dispersed dogwood p = 0.61 (Clark et al. 1999)."}}
+            ]
+          }
+        }
+      ]
+    },
+    "tree_of_heaven": {
+      "scientific_name": "Ailanthus altissima",
+      "habitat": {
+        "sdm_reference_suitability": {"value": 0.64, "range": [0.416, 0.817], "units": "SDM cloglog index", "basis": "derived", "uncertain": true, "sources": ["understory_sdm2026", "phillips2017"],
+          "note": "Median out-of-fold ensemble suitability at the 69 recorded presence sites (spatial-block CV; range = interquartile range). This is typical occupied habitat, where the cited demographic and expansion rates were measured, so establishment there is fully suitable: h = min(1, r(s)/r(s_ref)) with r(s) = -ln(1 - s), the relative occurrence rate implied by the cloglog output (Phillips et al. 2017). Spatial-CV AUC 0.76 (rules 0.51)."}
+      },
+      "demography": {
+        "years_to_maturity": {"value": 5, "range": [3, 15], "units": "years", "basis": "measured", "uncertain": true, "sources": ["huebner_wickert2025", "miller1990", "wickert2017"],
+          "note": "Flowering usually begins at 3-5 yr (Huebner & Wickert 2025); a 7-yr-old tree produced viable seed (Wickert et al. 2017); seed crops are heaviest at 12-20 yr (Miller 1990). 8-15 yr in partial shade."},
+        "fecundity": {"value": 100000, "range": [10000, 400000], "units": "viable seeds per adult per year", "basis": "derived", "uncertain": true, "sources": ["wickert2017", "miller1990", "martin_canham2010"],
+          "note": "Lifetime output of ~10 million seeds over 40 yr and 52 million over 100 yr (Wickert et al. 2017), i.e. 250,000-500,000 seeds per female per year; halved for the two sexes and scaled by 65-85% germinability (Miller 1990). Per-tree seed output was over 40x that of the next species in Connecticut forests (Martin & Canham 2010)."},
+        "seedling_survival": {"value": 0.45, "range": [0.05, 0.6], "units": "probability, age 0 to 1", "basis": "measured", "uncertain": true, "sources": ["miller1990", "huebner2018"],
+          "note": "74% after the first season and 58% after the first winter (Miller 1990); 70-80% over the first season (Huebner et al. 2018); 3-15% under closed canopy (Kota et al. 2007, via Huebner et al. 2018)."},
+        "juvenile_survival": {"value": 0.87, "range": [0.83, 0.9], "units": "probability per year", "basis": "measured", "uncertain": false, "sources": ["martin2010"],
+          "note": "Saplings in Connecticut forests died at 17%/yr at 1% of full sun and ~10%/yr at 10% of full sun or more (Martin et al. 2010)."},
+        "adult_survival": {"value": 0.98, "range": [0.97, 0.99], "units": "probability per year", "basis": "expert_judgment", "uncertain": true, "sources": ["wickert2017"],
+          "note": "Trees keep reproducing for over 100 years (Wickert et al. 2017)."},
+        "max_density_per_m2": {"value": 0.25, "range": [0.15, 5], "units": "established plants per m2", "basis": "expert_judgment", "uncertain": true, "sources": ["pile_knapp2022"],
+          "note": "Canopy trees averaged 500 per ha (140-1,510) in disturbed Ohio forests (Pile Knapp et al. 2022), well under one per 4 m2 cell, so the cap is one plant per cell. Root-sucker thickets (unquantified) could hold 10-20 stems per cell."},
+        "resprout_probability": {"value": 0.95, "range": [0.79, 1.0], "units": "probability, cut adult", "basis": "measured", "uncertain": false, "sources": ["burch_zedaker2003", "constan_nava2010"],
+          "note": "79% of hand-cut stumps resprouted, 1.6 sprouts each, and stand density rose (Burch & Zedaker 2003, which did not count root suckers); cutting once or twice a year for 5 yr did not reduce growth or spread (Constán-Nava et al. 2010)."},
+        "resprout_probability_young": {"value": 0.35, "range": [0.2, 0.5], "units": "probability, hand-pulled seedling or juvenile", "basis": "expert_judgment", "uncertain": true, "sources": ["huebner_wickert2025"],
+          "note": "Root pieces 1 cm or larger left in the soil can sprout (via Huebner & Wickert 2025)."},
+        "resprout_probability_treated": {"value": 0.1, "range": [0.02, 0.25], "units": "probability, herbicide-treated plant", "basis": "derived", "uncertain": true, "sources": ["burch_zedaker2003"],
+          "note": "Hack-and-squirt or basal-bark treatment with triclopyr or imazapyr, without cutting. Low-volume basal applications of triclopyr, imazapyr or picloram killed 79% or more of the stems within a year and produced no stump sprouts, against 21% mortality and 1.6 sprouts per stem after cutting (Burch & Zedaker 2003). Root suckers were not counted, so the value is set within the measured 0-21% rather than at its low end; hack-and-squirt is assumed to act like the basal-bark treatment."}
+      },
+      "dispersal": [
+        {
+          "channel": "seed",
+          "establishment_probability": {"value": 0.1, "range": [0.01, 0.25], "units": "per viable seed", "basis": "measured", "uncertain": true, "sources": ["huebner2018", "rebbeck_jolliff2018"],
+            "note": "Sown seed germinated at under 3% in undisturbed stands and up to ~25% in harvested stands (Huebner et al. 2018); habitat suitability carries the disturbance contrast. Buried seed stays viable for years (75% after 5 yr; Rebbeck & Jolliff 2018), a seed bank the model omits."},
+          "kernel": {
+            "components": [
+              {"family": "exponential_power",
+                "mean_distance_m": {"value": 25, "range": [8, 50], "units": "m", "basis": "derived", "uncertain": true, "sources": ["kaproth_mcgraw2008", "landenberger2007", "martin_canham2010"],
+                  "note": "With b = 0.5 this puts 12.5% of seeds beyond 50 m and 2.2% beyond 100 m, matching the exponential fit to the Landenberger et al. (2007) seed-trap transects (12% and 1.4%; Kaproth & McGraw 2008), in which seeds reached at least 100 m into fields and forest. Mean dispersal is under 10 m in closed Connecticut forest (Martin & Canham 2010)."},
+                "shape": {"value": 0.5, "range": [0.4, 1.0], "units": "exponential-power b", "basis": "derived", "uncertain": true, "sources": ["kaproth_mcgraw2008", "kowarik_vonderlippe2011"],
+                  "note": "b < 1 is fat-tailed. On urban pavement, secondary wind dispersal carried 42% of seeds over 100 m and up to 456 m (Kowarik & von der Lippe 2011); samaras also float, moving 4 km on average in rivers (Kaproth & McGraw 2008)."}}
+            ]
+          }
+        },
+        {
+          "channel": "root_suckers",
+          "clonal": true,
+          "propagules_per_adult": {"value": 2.3, "range": [1.7, 3.2], "units": "new shoots per established plant per year", "basis": "derived", "uncertain": true, "sources": ["chuman2015", "kowarik1995"],
+            "note": "Calibrated so that a clone in fully suitable habitat advances 1.5 m/yr (1-2 m/yr in the open across the range; README, calibration). Single clones extend up to ~45 m (Chuman et al. 2015); under closed canopy stunted root sprouts persist for 1 to more than 19 yr (Kowarik 1995)."},
+          "establishment_probability": {"value": 0.6, "range": [0.3, 0.9], "units": "per new shoot", "basis": "expert_judgment", "uncertain": true, "sources": ["kowarik1995"],
+            "note": "Root suckers are fed by the parent root system; habitat suitability (light) gates their survival."},
+          "kernel": {
+            "components": [
+              {"family": "exponential",
+                "mean_distance_m": {"value": 3, "range": [1.5, 6], "units": "m", "basis": "expert_judgment", "uncertain": true, "sources": ["chuman2015"],
+                  "note": "No sucker-distance distribution is published."}}
+            ],
+            "max_distance_m": {"value": 15, "range": [10, 45], "units": "m", "basis": "expert_judgment", "uncertain": true, "sources": ["chuman2015"],
+              "note": "One season's lateral root growth; whole clones reach ~45 m (Chuman et al. 2015)."}
+          }
+        }
+      ]
+    },
+    "knotweed": {
+      "scientific_name": "Reynoutria japonica and R. x bohemica",
+      "habitat": {
+        "sdm_reference_suitability": {"value": 0.656, "range": [0.426, 0.898], "units": "SDM cloglog index", "basis": "derived", "uncertain": true, "sources": ["understory_sdm2026", "phillips2017"],
+          "note": "Median out-of-fold ensemble suitability at the 142 recorded presence sites (spatial-block CV; range = interquartile range). This is typical occupied habitat, where the cited demographic and expansion rates were measured, so establishment there is fully suitable: h = min(1, r(s)/r(s_ref)) with r(s) = -ln(1 - s), the relative occurrence rate implied by the cloglog output (Phillips et al. 2017). Spatial-CV AUC 0.78 (rules 0.55)."}
+      },
+      "demography": {
+        "years_to_maturity": {"value": 2, "range": [1, 3], "units": "years", "basis": "measured", "uncertain": false, "sources": ["colleran_goodall2015"],
+          "note": "Plants grown from flood-carried fragments put up stems first and had rhizome systems by their second spring (Colleran & Goodall 2015). Adults are established stems of a clone."},
+        "fecundity": {"value": 0, "range": [0, 0], "units": "viable seeds per adult per year", "basis": "expert_judgment", "uncertain": true, "sources": ["forman_kesseli2003", "grimsby2007", "dauer_jongejans2013"],
+          "note": "Seed recruitment is omitted, so the model can understate long-distance spread. Massachusetts plants set abundant viable seed and populations show sexual recombination (Forman & Kesseli 2003; Grimsby et al. 2007), but no field seedling recruitment rate is published, and seed was rare and of low viability at four Michigan sites (Dauer & Jongejans 2013). Spread is modelled as rhizome growth plus water-borne fragments."},
+        "seedling_survival": {"value": 0.7, "range": [0.4, 0.95], "units": "probability, age 0 to 1", "basis": "expert_judgment", "uncertain": true, "sources": ["dauer_jongejans2013", "colleran_goodall2014"],
+          "note": "First-year survival of new ramets and fragment plants. Shoot survival rises with shoot height in the Michigan IPM (Dauer & Jongejans 2013); flood-carried fragment plants grew in place through their first season (Colleran & Goodall 2014)."},
+        "juvenile_survival": {"value": 0.9, "range": [0.7, 1.0], "units": "probability per year", "basis": "expert_judgment", "uncertain": true, "sources": ["dauer_jongejans2013"],
+          "note": "Ramets connected to an established rhizome network."},
+        "adult_survival": {"value": 0.98, "range": [0.9, 1.0], "units": "probability per year", "basis": "expert_judgment", "uncertain": true, "sources": ["dauer_jongejans2013"],
+          "note": "Established clones persist indefinitely; projected population growth rates were 0.92-3.33 across four Michigan infestations (Dauer & Jongejans 2013)."},
+        "max_density_per_m2": {"value": 15, "range": [10, 70], "units": "established stems per m2", "basis": "measured", "uncertain": false, "sources": ["brock1995", "lawson2021"],
+          "note": "10.7 and 18.0 live stems/m2 in two UK stands (Brock 1995); ~70/m2 counting dead stems (Callaghan et al. 1981, via Lawson et al. 2021)."},
+        "resprout_probability": {"value": 0.99, "range": [0.95, 1.0], "units": "probability, cut adult", "basis": "derived", "uncertain": false, "sources": ["delbart2012", "jones2018"],
+          "note": "No mechanical or chemical treatment eradicated established clones in Belgium (Delbart et al. 2012) or in a 3-yr UK trial of 19 treatments (Jones et al. 2018), so a one-time cut or pull of an established stand regrows."},
+        "resprout_probability_young": {"value": 0.1, "range": [0.05, 0.2], "units": "probability, hand-dug young plant", "basis": "measured", "uncertain": true, "sources": ["colleran_goodall2014", "colleran_goodall2015"],
+          "note": "Young flood-dispersed plants (up to their second spring) dug out by hand showed no regrowth (Colleran & Goodall 2014, 2015)."},
+        "resprout_probability_treated": {"value": 0.35, "range": [0.15, 0.7], "units": "probability, herbicide-treated stem", "basis": "derived", "uncertain": true, "sources": ["jones2018", "delbart2012"],
+          "note": "One glyphosate application by a licensed applicator: a late-summer/autumn foliar spray or stem injection. Control is partial: in a 3-yr UK trial of 19 treatments on 225 m2 plots, the glyphosate treatments left roughly 20-60% of the initial stem density a year after the first application (Fig. 3b; regrowth from dormant rhizome buds), and no treatment eradicated a stand (Jones et al. 2018), as in Belgian control tests (Delbart et al. 2012). A plant here is a stem, and the carrying capacity (60 per 4 m2 cell) matches the trial's 45-55 stems per 4 m2."}
+      },
+      "dispersal": [
+        {
+          "channel": "rhizome",
+          "clonal": true,
+          "propagules_per_adult": {"value": 0.6, "range": [0.25, 1.5], "units": "new shoots per established stem per year", "basis": "derived", "uncertain": true, "sources": ["smith2007", "fennell2018"],
+            "note": "Calibrated so that a clone in fully suitable habitat advances 0.5 m/yr (0.2-1.0 m/yr across the range; README, calibration). A rhizome-network simulation predicts a steady edge advance (Smith et al. 2007); no field rate in m/yr is published."},
+          "establishment_probability": {"value": 0.8, "range": [0.5, 1.0], "units": "per new shoot", "basis": "expert_judgment", "uncertain": true, "sources": ["dauer_jongejans2013"],
+            "note": "Shoots arise from connected rhizome; survival rises with shoot height (Dauer & Jongejans 2013)."},
+          "kernel": {
+            "components": [
+              {"family": "exponential",
+                "mean_distance_m": {"value": 1.0, "range": [0.5, 2.0], "units": "m", "basis": "derived", "uncertain": true, "sources": ["fennell2018", "dauer_jongejans2013"],
+                  "note": "Rhizomes typically lie within 2 m of stems in small stands and 2.5 m in large ones (81 excavations; Fennell et al. 2018); connecting rhizomes averaged 57 cm (Dauer & Jongejans 2013)."}}
+            ],
+            "max_distance_m": {"value": 4, "range": [2.5, 7], "units": "m", "basis": "measured", "uncertain": false, "sources": ["fennell2018"],
+              "note": "Rhizomes rarely extend more than 4 m from stems; the UK '7 m rule' is not supported (Fennell et al. 2018)."}
+          }
+        },
+        {
+          "channel": "fragments",
+          "water_borne": true,
+          "propagules_per_adult": {"value": 0.005, "range": [0.0005, 0.05], "units": "viable fragments entering water per adult stem per year", "basis": "expert_judgment", "uncertain": true, "sources": ["colleran_goodall2014", "duquette2016"],
+            "note": "Fragment supply is episodic and flood-driven: flood-dispersed fragment plants established along Vermont rivers, 70% from rhizome and 30% from stem pieces (Colleran & Goodall 2014). No per-stem rate is published."},
+          "establishment_probability": {"value": 0.4, "range": [0.1, 0.8], "units": "per viable fragment", "basis": "measured", "uncertain": true, "sources": ["bimova2003", "lawson2021", "colleran_goodall2015"],
+            "note": "39% of Japanese-knotweed and 61% of hybrid fragments regrew across test conditions (Bímová et al. 2003); rhizome pieces with at least one node regrew 53-83% of the time (Lawson et al. 2021). No fragment remained viable after its second spring (Colleran & Goodall 2015)."},
+          "kernel": {
+            "components": [
+              {"family": "exponential",
+                "mean_distance_m": {"value": 300, "range": [10, 1000], "units": "m", "basis": "expert_judgment", "uncertain": true, "sources": ["duquette2016"],
+                  "note": "No transport-distance distribution is published; along a 185-km Québec river each taxon was one genotype spreading short distances downstream of towns (Duquette et al. 2016). Distances are along wet cells (water-conditioned kernel; README 1.4)."}}
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

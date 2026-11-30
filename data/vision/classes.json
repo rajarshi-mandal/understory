@@ -1,0 +1,58 @@
+{
+  "region": {"name": "Northeast US", "swlat": 38.5, "swlng": -80.6, "nelat": 47.6, "nelng": -66.8},
+  "licenses": ["cc0", "cc-by", "cc-by-nc"],
+  "groups": {
+    "target": "Core invasive targets the app acts on",
+    "lookalike": "Natives or look-alikes that must never be removed by mistake",
+    "invasive_other": "Other regional invasives (flagged, secondary)",
+    "native_background": "Common native plants of Lexington woods"
+  },
+  "classes": [
+    {"key": "oriental_bittersweet", "taxon_id": 64540, "group": "target", "cap": 5000},
+    {"key": "knotweed", "taxon_id": 379255, "group": "target", "cap": 5000},
+    {"key": "burning_bush", "taxon_id": 117433, "group": "target", "cap": 5000},
+    {"key": "tree_of_heaven", "taxon_id": 57278, "group": "target", "cap": 5000},
+    {"key": "slf_egg_mass", "taxon_id": 324726, "group": "target", "cap": 3000, "term_id": 1, "term_value_id": 7},
+    {"key": "slf_nymph", "taxon_id": 324726, "group": "target", "cap": 3000, "term_id": 1, "term_value_id": 5},
+    {"key": "slf_adult", "taxon_id": 324726, "group": "target", "cap": 4000, "term_id": 1, "term_value_id": 2},
+
+    {"key": "american_bittersweet", "taxon_id": 64538, "group": "lookalike", "cap": 4000},
+    {"key": "staghorn_sumac", "taxon_id": 167829, "group": "lookalike", "cap": 3000},
+    {"key": "smooth_sumac", "taxon_id": 54764, "group": "lookalike", "cap": 3000},
+    {"key": "black_walnut", "taxon_id": 54504, "group": "lookalike", "cap": 3000},
+    {"key": "white_ash", "taxon_id": 54805, "group": "lookalike", "cap": 3000},
+    {"key": "highbush_blueberry", "taxon_id": 52740, "group": "lookalike", "cap": 3000},
+    {"key": "virginia_creeper", "taxon_id": 50278, "group": "lookalike", "cap": 3000},
+    {"key": "poison_ivy", "taxon_id": 58732, "group": "lookalike", "cap": 3000},
+    {"key": "grape", "taxon_id": 60773, "group": "lookalike", "cap": 3000},
+    {"key": "greenbrier", "taxon_id": 60746, "group": "lookalike", "cap": 3000},
+    {"key": "spongy_moth_egg_mass", "taxon_id": 47802, "group": "lookalike", "cap": 2500, "term_id": 1, "term_value_id": 7},
+
+    {"key": "japanese_barberry", "taxon_id": 58727, "group": "invasive_other", "cap": 2000},
+    {"key": "multiflora_rose", "taxon_id": 78882, "group": "invasive_other", "cap": 2000},
+    {"key": "glossy_buckthorn", "taxon_id": 55972, "group": "invasive_other", "cap": 2000},
+    {"key": "common_buckthorn", "taxon_id": 54811, "group": "invasive_other", "cap": 2000},
+    {"key": "morrows_honeysuckle", "taxon_id": 59773, "group": "invasive_other", "cap": 2000},
+    {"key": "garlic_mustard", "taxon_id": 56061, "group": "invasive_other", "cap": 2000},
+    {"key": "black_swallowwort", "taxon_id": 208963, "group": "invasive_other", "cap": 2000},
+    {"key": "porcelain_berry", "taxon_id": 204237, "group": "invasive_other", "cap": 2000},
+    {"key": "norway_maple", "taxon_id": 54763, "group": "invasive_other", "cap": 2000},
+
+    {"key": "red_maple", "taxon_id": 48098, "group": "native_background", "cap": 1500},
+    {"key": "sugar_maple", "taxon_id": 52543, "group": "native_background", "cap": 1500},
+    {"key": "northern_red_oak", "taxon_id": 49005, "group": "native_background", "cap": 1500},
+    {"key": "white_oak", "taxon_id": 54779, "group": "native_background", "cap": 1500},
+    {"key": "eastern_white_pine", "taxon_id": 52391, "group": "native_background", "cap": 1500},
+    {"key": "black_cherry", "taxon_id": 54834, "group": "native_background", "cap": 1500},
+    {"key": "sassafras", "taxon_id": 54795, "group": "native_background", "cap": 1500},
+    {"key": "witch_hazel", "taxon_id": 51970, "group": "native_background", "cap": 1500},
+    {"key": "gray_birch", "taxon_id": 49884, "group": "native_background", "cap": 1500},
+    {"key": "american_beech", "taxon_id": 49202, "group": "native_background", "cap": 1500},
+    {"key": "eastern_hemlock", "taxon_id": 48734, "group": "native_background", "cap": 1500},
+    {"key": "cinnamon_fern", "taxon_id": 204165, "group": "native_background", "cap": 1500},
+    {"key": "goldenrod", "taxon_id": 48678, "group": "native_background", "cap": 1500},
+    {"key": "silky_dogwood", "taxon_id": 58749, "group": "native_background", "cap": 1500},
+    {"key": "arrowwood", "taxon_id": 82247, "group": "native_background", "cap": 1500},
+    {"key": "spicebush", "taxon_id": 54793, "group": "native_background", "cap": 1500}
+  ]
+}

@@ -1,0 +1,2425 @@
+{
+ "generated": "2026-10-12",
+ "definitions": {
+  "infested": "towns on the MDAR infested list by the end of the year (cumulative)",
+  "new_infested": "towns first listed as infested in that year (MDAR SLF_DateFound, year only)",
+  "individual_find": "towns whose only MDAR record is an individual find (cumulative)",
+  "inat_sightings": "qualifying iNaturalist SLF records observed in that year, by town",
+  "forecast": "posterior mean and 90% interval of P(first infested listing in the forecast year)"
+ },
+ "years": [
+  {
+   "year": 2020,
+   "infested": [],
+   "new_infested": [],
+   "individual_find": [
+    "Chilmark",
+    "Dartmouth",
+    "Leominster"
+   ],
+   "inat_sightings": {
+    "Norwood": 1
+   }
+  },
+  {
+   "year": 2021,
+   "infested": [
+    "Fitchburg"
+   ],
+   "new_infested": [
+    "Fitchburg"
+   ],
+   "individual_find": [
+    "Chilmark",
+    "Conway",
+    "Dartmouth",
+    "Ipswich",
+    "Leominster",
+    "Marshfield",
+    "Middleborough",
+    "Sterling",
+    "Tisbury",
+    "Townsend"
+   ],
+   "inat_sightings": {
+    "Sharon": 1,
+    "Shrewsbury": 1,
+    "Winchester": 1
+   }
+  },
+  {
+   "year": 2022,
+   "infested": [
+    "Fitchburg",
+    "Shrewsbury",
+    "Springfield",
+    "Worcester"
+   ],
+   "new_infested": [
+    "Shrewsbury",
+    "Springfield",
+    "Worcester"
+   ],
+   "individual_find": [
+    "Ayer",
+    "Barnstable",
+    "Chilmark",
+    "Conway",
+    "Dartmouth",
+    "Ipswich",
+    "Leominster",
+    "Marshfield",
+    "Middleborough",
+    "Orleans",
+    "Sandwich",
+    "Sterling",
+    "Tisbury",
+    "Townsend"
+   ],
+   "inat_sightings": {
+    "Worcester": 1
+   }
+  },
+  {
+   "year": 2023,
+   "infested": [
+    "Agawam",
+    "Ashland",
+    "Chelmsford",
+    "Fitchburg",
+    "Holyoke",
+    "Shrewsbury",
+    "Southborough",
+    "Springfield",
+    "Wellesley",
+    "West Springfield",
+    "Weston",
+    "Worcester"
+   ],
+   "new_infested": [
+    "Agawam",
+    "Ashland",
+    "Chelmsford",
+    "Holyoke",
+    "Southborough",
+    "Wellesley",
+    "West Springfield",
+    "Weston"
+   ],
+   "individual_find": [
+    "Ayer",
+    "Barnstable",
+    "Chilmark",
+    "Conway",
+    "Dartmouth",
+    "Ipswich",
+    "Leominster",
+    "Marshfield",
+    "Middleborough",
+    "Nantucket",
+    "Orleans",
+    "Sandwich",
+    "Sterling",
+    "Tisbury",
+    "Townsend"
+   ],
+   "inat_sightings": {
+    "Fitchburg": 1,
+    "Nantucket": 1,
+    "Plymouth": 1,
+    "Reading": 1,
+    "Southborough": 1,
+    "Worcester": 5
+   }
+  },
+  {
+   "year": 2024,
+   "infested": [
+    "Agawam",
+    "Andover",
+    "Arlington",
+    "Ashland",
+    "Attleboro",
+    "Auburn",
+    "Chelmsford",
+    "Chicopee",
+    "East Longmeadow",
+    "Easton",
+    "Fitchburg",
+    "Framingham",
+    "Grafton",
+    "Granby",
+    "Hampden",
+    "Holyoke",
+    "Hopkinton",
+    "Lawrence",
+    "Longmeadow",
+    "Ludlow",
+    "Lynn",
+    "Marlborough",
+    "Milford",
+    "Millbury",
+    "Natick",
+    "Newton",
+    "North Attleborough",
+    "Northborough",
+    "Northbridge",
+    "Norton",
+    "Palmer",
+    "Rehoboth",
+    "Seekonk",
+    "Shrewsbury",
+    "Southborough",
+    "Springfield",
+    "Upton",
+    "Warren",
+    "Wellesley",
+    "West Springfield",
+    "Westborough",
+    "Westfield",
+    "Weston",
+    "Wilbraham",
+    "Worcester"
+   ],
+   "new_infested": [
+    "Andover",
+    "Arlington",
+    "Attleboro",
+    "Auburn",
+    "Chicopee",
+    "East Longmeadow",
+    "Easton",
+    "Framingham",
+    "Grafton",
+    "Granby",
+    "Hampden",
+    "Hopkinton",
+    "Lawrence",
+    "Longmeadow",
+    "Ludlow",
+    "Lynn",
+    "Marlborough",
+    "Milford",
+    "Millbury",
+    "Natick",
+    "Newton",
+    "North Attleborough",
+    "Northborough",
+    "Northbridge",
+    "Norton",
+    "Palmer",
+    "Rehoboth",
+    "Seekonk",
+    "Upton",
+    "Warren",
+    "Westborough",
+    "Westfield",
+    "Wilbraham"
+   ],
+   "individual_find": [
+    "Ayer",
+    "Barnstable",
+    "Chilmark",
+    "Conway",
+    "Dartmouth",
+    "Ipswich",
+    "Leominster",
+    "Marshfield",
+    "Middleborough",
+    "Nantucket",
+    "Orleans",
+    "Sandwich",
+    "Sterling",
+    "Tisbury",
+    "Townsend"
+   ],
+   "inat_sightings": {
+    "Agawam": 1,
+    "Andover": 1,
+    "Ashland": 1,
+    "Boston": 1,
+    "Grafton": 1,
+    "Hampden": 1,
+    "Holyoke": 1,
+    "Lawrence": 1,
+    "Natick": 1,
+    "Norton": 1,
+    "Rehoboth": 1,
+    "Salem": 1,
+    "Seekonk": 2,
+    "Shrewsbury": 2,
+    "South Hadley": 1,
+    "Springfield": 7,
+    "Wellesley": 4,
+    "West Springfield": 3,
+    "Weston": 1,
+    "Wilbraham": 5,
+    "Worcester": 5
+   }
+  },
+  {
+   "year": 2025,
+   "infested": [
+    "Agawam",
+    "Amherst",
+    "Andover",
+    "Arlington",
+    "Ashland",
+    "Attleboro",
+    "Auburn",
+    "Belchertown",
+    "Berlin",
+    "Billerica",
+    "Blackstone",
+    "Boston",
+    "Boylston",
+    "Braintree",
+    "Bridgewater",
+    "Brockton",
+    "Brookline",
+    "Burlington",
+    "Cambridge",
+    "Charlton",
+    "Chelmsford",
+    "Chicopee",
+    "Concord",
+    "Dedham",
+    "Dighton",
+    "Douglas",
+    "East Brookfield",
+    "East Longmeadow",
+    "Easthampton",
+    "Easton",
+    "Egremont",
+    "Everett",
+    "Fall River",
+    "Fitchburg",
+    "Foxborough",
+    "Framingham",
+    "Franklin",
+    "Grafton",
+    "Granby",
+    "Great Barrington",
+    "Hampden",
+    "Hingham",
+    "Holden",
+    "Holliston",
+    "Holyoke",
+    "Hopkinton",
+    "Lakeville",
+    "Lawrence",
+    "Leicester",
+    "Lexington",
+    "Longmeadow",
+    "Ludlow",
+    "Lynn",
+    "Malden",
+    "Mansfield",
+    "Marlborough",
+    "Melrose",
+    "Methuen",
+    "Milford",
+    "Millbury",
+    "Milton",
+    "Monson",
+    "Mount Washington",
+    "Natick",
+    "Needham",
+    "Newton",
+    "North Andover",
+    "North Attleborough",
+    "Northampton",
+    "Northborough",
+    "Northbridge",
+    "Norton",
+    "Oxford",
+    "Palmer",
+    "Peabody",
+    "Plainville",
+    "Quincy",
+    "Raynham",
+    "Rehoboth",
+    "Revere",
+    "Seekonk",
+    "Shrewsbury",
+    "Somerset",
+    "South Hadley",
+    "Southampton",
+    "Southborough",
+    "Southwick",
+    "Spencer",
+    "Springfield",
+    "Stow",
+    "Sunderland",
+    "Sutton",
+    "Swansea",
+    "Taunton",
+    "Upton",
+    "Uxbridge",
+    "Waltham",
+    "Ware",
+    "Warren",
+    "Watertown",
+    "Wayland",
+    "Wellesley",
+    "West Bridgewater",
+    "West Springfield",
+    "Westborough",
+    "Westfield",
+    "Weston",
+    "Wilbraham",
+    "Worcester",
+    "Wrentham"
+   ],
+   "new_infested": [
+    "Amherst",
+    "Belchertown",
+    "Berlin",
+    "Billerica",
+    "Blackstone",
+    "Boston",
+    "Boylston",
+    "Braintree",
+    "Bridgewater",
+    "Brockton",
+    "Brookline",
+    "Burlington",
+    "Cambridge",
+    "Charlton",
+    "Concord",
+    "Dedham",
+    "Dighton",
+    "Douglas",
+    "East Brookfield",
+    "Easthampton",
+    "Egremont",
+    "Everett",
+    "Fall River",
+    "Foxborough",
+    "Franklin",
+    "Great Barrington",
+    "Hingham",
+    "Holden",
+    "Holliston",
+    "Lakeville",
+    "Leicester",
+    "Lexington",
+    "Malden",
+    "Mansfield",
+    "Melrose",
+    "Methuen",
+    "Milton",
+    "Monson",
+    "Mount Washington",
+    "Needham",
+    "North Andover",
+    "Northampton",
+    "Oxford",
+    "Peabody",
+    "Plainville",
+    "Quincy",
+    "Raynham",
+    "Revere",
+    "Somerset",
+    "South Hadley",
+    "Southampton",
+    "Southwick",
+    "Spencer",
+    "Stow",
+    "Sunderland",
+    "Sutton",
+    "Swansea",
+    "Taunton",
+    "Uxbridge",
+    "Waltham",
+    "Ware",
+    "Watertown",
+    "Wayland",
+    "West Bridgewater",
+    "Wrentham"
+   ],
+   "individual_find": [
+    "Ayer",
+    "Barnstable",
+    "Chilmark",
+    "Conway",
+    "Dartmouth",
+    "Ipswich",
+    "Leominster",
+    "Marshfield",
+    "Middleborough",
+    "Nantucket",
+    "Orleans",
+    "Sandwich",
+    "Sterling",
+    "Tisbury",
+    "Townsend"
+   ],
+   "inat_sightings": {
+    "Agawam": 1,
+    "Amherst": 7,
+    "Andover": 5,
+    "Ashland": 2,
+    "Attleboro": 14,
+    "Auburn": 1,
+    "Belchertown": 1,
+    "Boston": 17,
+    "Boylston": 2,
+    "Bridgewater": 1,
+    "Brockton": 1,
+    "Brookline": 1,
+    "Cambridge": 2,
+    "Chelmsford": 1,
+    "Chicopee": 5,
+    "Dartmouth": 1,
+    "Dedham": 5,
+    "Dighton": 1,
+    "Dover": 1,
+    "East Longmeadow": 1,
+    "Easthampton": 4,
+    "Fall River": 5,
+    "Fitchburg": 1,
+    "Foxborough": 1,
+    "Framingham": 12,
+    "Grafton": 3,
+    "Great Barrington": 1,
+    "Hadley": 3,
+    "Hamilton": 1,
+    "Hampden": 1,
+    "Holden": 1,
+    "Holyoke": 9,
+    "Lawrence": 2,
+    "Lenox": 1,
+    "Lexington": 1,
+    "Longmeadow": 3,
+    "Ludlow": 6,
+    "Lynn": 1,
+    "Marlborough": 1,
+    "Middleborough": 2,
+    "Millbury": 6,
+    "Milton": 1,
+    "Monterey": 1,
+    "Nahant": 1,
+    "Natick": 2,
+    "Needham": 1,
+    "New Marlborough": 1,
+    "Newton": 6,
+    "North Andover": 1,
+    "North Attleborough": 7,
+    "North Brookfield": 1,
+    "Northampton": 1,
+    "Northbridge": 1,
+    "Norton": 2,
+    "Plymouth": 1,
+    "Princeton": 1,
+    "Quincy": 1,
+    "Rehoboth": 1,
+    "Seekonk": 3,
+    "Sharon": 1,
+    "Shrewsbury": 40,
+    "South Hadley": 3,
+    "Southborough": 1,
+    "Southbridge": 1,
+    "Springfield": 42,
+    "Swansea": 1,
+    "Taunton": 2,
+    "Wakefield": 1,
+    "Wales": 2,
+    "Waltham": 2,
+    "Ware": 2,
+    "Wareham": 1,
+    "Watertown": 12,
+    "Wellesley": 23,
+    "West Springfield": 10,
+    "Westfield": 2,
+    "Weston": 2,
+    "Whitman": 2,
+    "Wilbraham": 6,
+    "Worcester": 321
+   }
+  },
+  {
+   "year": 2026,
+   "infested": [
+    "Agawam",
+    "Amherst",
+    "Andover",
+    "Arlington",
+    "Ashland",
+    "Attleboro",
+    "Auburn",
+    "Belchertown",
+    "Bellingham",
+    "Belmont",
+    "Berkley",
+    "Berlin",
+    "Billerica",
+    "Blackstone",
+    "Boston",
+    "Boxborough",
+    "Boxford",
+    "Boylston",
+    "Braintree",
+    "Bridgewater",
+    "Brockton",
+    "Brookline",
+    "Burlington",
+    "Cambridge",
+    "Canton",
+    "Charlton",
+    "Chelmsford",
+    "Chelsea",
+    "Chicopee",
+    "Clinton",
+    "Concord",
+    "Dedham",
+    "Dighton",
+    "Douglas",
+    "Dracut",
+    "Dudley",
+    "East Bridgewater",
+    "East Brookfield",
+    "East Longmeadow",
+    "Easthampton",
+    "Easton",
+    "Egremont",
+    "Everett",
+    "Fall River",
+    "Fitchburg",
+    "Foxborough",
+    "Framingham",
+    "Franklin",
+    "Freetown",
+    "Grafton",
+    "Granby",
+    "Great Barrington",
+    "Hadley",
+    "Hampden",
+    "Haverhill",
+    "Hingham",
+    "Holden",
+    "Holliston",
+    "Holyoke",
+    "Hopedale",
+    "Hopkinton",
+    "Hudson",
+    "Lakeville",
+    "Lawrence",
+    "Leicester",
+    "Lexington",
+    "Lincoln",
+    "Longmeadow",
+    "Lowell",
+    "Ludlow",
+    "Lynn",
+    "Malden",
+    "Mansfield",
+    "Marlborough",
+    "Maynard",
+    "Medford",
+    "Medway",
+    "Melrose",
+    "Mendon",
+    "Methuen",
+    "Middleton",
+    "Milford",
+    "Millbury",
+    "Millis",
+    "Milton",
+    "Monson",
+    "Mount Washington",
+    "Nahant",
+    "Natick",
+    "Needham",
+    "New Bedford",
+    "New Marlborough",
+    "Newton",
+    "Norfolk",
+    "North Andover",
+    "North Attleborough",
+    "Northampton",
+    "Northborough",
+    "Northbridge",
+    "Norton",
+    "Norwood",
+    "Oxford",
+    "Palmer",
+    "Paxton",
+    "Peabody",
+    "Pelham",
+    "Plainville",
+    "Plymouth",
+    "Quincy",
+    "Randolph",
+    "Raynham",
+    "Reading",
+    "Rehoboth",
+    "Revere",
+    "Salem",
+    "Seekonk",
+    "Sharon",
+    "Sherborn",
+    "Shrewsbury",
+    "Somerset",
+    "Somerville",
+    "South Hadley",
+    "Southampton",
+    "Southborough",
+    "Southwick",
+    "Spencer",
+    "Springfield",
+    "Stoneham",
+    "Stow",
+    "Sturbridge",
+    "Sudbury",
+    "Sunderland",
+    "Sutton",
+    "Swampscott",
+    "Swansea",
+    "Taunton",
+    "Tewksbury",
+    "Topsfield",
+    "Upton",
+    "Uxbridge",
+    "Wakefield",
+    "Walpole",
+    "Waltham",
+    "Ware",
+    "Warren",
+    "Watertown",
+    "Wayland",
+    "Wellesley",
+    "Wellfleet",
+    "West Boylston",
+    "West Bridgewater",
+    "West Springfield",
+    "Westborough",
+    "Westfield",
+    "Westford",
+    "Weston",
+    "Westwood",
+    "Whitman",
+    "Wilbraham",
+    "Wilmington",
+    "Winchester",
+    "Winthrop",
+    "Woburn",
+    "Worcester",
+    "Wrentham"
+   ],
+   "new_infested": [
+    "Bellingham",
+    "Belmont",
+    "Berkley",
+    "Boxborough",
+    "Boxford",
+    "Canton",
+    "Chelsea",
+    "Clinton",
+    "Dracut",
+    "Dudley",
+    "East Bridgewater",
+    "Freetown",
+    "Hadley",
+    "Haverhill",
+    "Hopedale",
+    "Hudson",
+    "Lincoln",
+    "Lowell",
+    "Maynard",
+    "Medford",
+    "Medway",
+    "Mendon",
+    "Middleton",
+    "Millis",
+    "Nahant",
+    "New Bedford",
+    "New Marlborough",
+    "Norfolk",
+    "Norwood",
+    "Paxton",
+    "Pelham",
+    "Plymouth",
+    "Randolph",
+    "Reading",
+    "Salem",
+    "Sharon",
+    "Sherborn",
+    "Somerville",
+    "Stoneham",
+    "Sturbridge",
+    "Sudbury",
+    "Swampscott",
+    "Tewksbury",
+    "Topsfield",
+    "Wakefield",
+    "Walpole",
+    "Wellfleet",
+    "West Boylston",
+    "Westford",
+    "Westwood",
+    "Whitman",
+    "Wilmington",
+    "Winchester",
+    "Winthrop",
+    "Woburn"
+   ],
+   "individual_find": [
+    "Ayer",
+    "Barnstable",
+    "Chilmark",
+    "Conway",
+    "Dartmouth",
+    "Ipswich",
+    "Leominster",
+    "Marshfield",
+    "Middleborough",
+    "Nantucket",
+    "Orleans",
+    "Sandwich",
+    "Sterling",
+    "Tisbury",
+    "Townsend"
+   ],
+   "inat_sightings": {
+    "Abington": 1,
+    "Acton": 2,
+    "Agawam": 18,
+    "Amherst": 7,
+    "Andover": 14,
+    "Arlington": 12,
+    "Ashland": 35,
+    "Attleboro": 20,
+    "Auburn": 4,
+    "Belchertown": 5,
+    "Bellingham": 3,
+    "Belmont": 2,
+    "Beverly": 1,
+    "Billerica": 1,
+    "Boston": 156,
+    "Braintree": 1,
+    "Brockton": 2,
+    "Brookline": 14,
+    "Burlington": 3,
+    "Cambridge": 28,
+    "Canton": 2,
+    "Carlisle": 1,
+    "Chelmsford": 6,
+    "Chicopee": 8,
+    "Clinton": 1,
+    "Concord": 4,
+    "Dedham": 36,
+    "Dighton": 2,
+    "East Longmeadow": 6,
+    "Easthampton": 6,
+    "Easton": 5,
+    "Everett": 1,
+    "Fall River": 7,
+    "Fitchburg": 3,
+    "Foxborough": 2,
+    "Framingham": 46,
+    "Franklin": 2,
+    "Freetown": 1,
+    "Grafton": 7,
+    "Granby": 2,
+    "Greenfield": 1,
+    "Hampden": 2,
+    "Holden": 2,
+    "Holliston": 21,
+    "Holyoke": 35,
+    "Hopedale": 1,
+    "Hopkinton": 1,
+    "Hudson": 1,
+    "Hull": 1,
+    "Lancaster": 2,
+    "Lawrence": 4,
+    "Lexington": 2,
+    "Lincoln": 4,
+    "Longmeadow": 12,
+    "Lowell": 5,
+    "Ludlow": 1,
+    "Lynn": 4,
+    "Malden": 1,
+    "Manchester-by-the-Sea": 1,
+    "Mansfield": 6,
+    "Marlborough": 12,
+    "Medford": 4,
+    "Medway": 1,
+    "Melrose": 2,
+    "Mendon": 1,
+    "Methuen": 2,
+    "Milford": 1,
+    "Millbury": 11,
+    "Millis": 2,
+    "Milton": 6,
+    "Monson": 3,
+    "Nahant": 4,
+    "Nantucket": 1,
+    "Natick": 27,
+    "Needham": 11,
+    "Newbury": 1,
+    "Newton": 47,
+    "North Andover": 13,
+    "North Attleborough": 5,
+    "Northampton": 5,
+    "Northborough": 11,
+    "Northbridge": 5,
+    "Norton": 3,
+    "Norwood": 3,
+    "Palmer": 1,
+    "Pembroke": 1,
+    "Pittsfield": 2,
+    "Quincy": 8,
+    "Randolph": 1,
+    "Raynham": 1,
+    "Reading": 1,
+    "Rehoboth": 1,
+    "Revere": 2,
+    "Rutland": 1,
+    "Salem": 6,
+    "Seekonk": 17,
+    "Sharon": 3,
+    "Sherborn": 1,
+    "Shrewsbury": 101,
+    "Somerset": 3,
+    "Somerville": 9,
+    "South Hadley": 5,
+    "Southampton": 1,
+    "Southborough": 2,
+    "Southwick": 2,
+    "Spencer": 1,
+    "Springfield": 37,
+    "Stoneham": 3,
+    "Sudbury": 5,
+    "Sunderland": 1,
+    "Sutton": 4,
+    "Swampscott": 2,
+    "Swansea": 4,
+    "Taunton": 4,
+    "Tewksbury": 1,
+    "Tyngsborough": 1,
+    "Upton": 3,
+    "Uxbridge": 1,
+    "Wales": 1,
+    "Walpole": 1,
+    "Waltham": 40,
+    "Ware": 2,
+    "Watertown": 41,
+    "Wayland": 3,
+    "Wellesley": 36,
+    "West Boylston": 3,
+    "West Bridgewater": 3,
+    "West Springfield": 16,
+    "Westborough": 20,
+    "Westfield": 12,
+    "Westford": 1,
+    "Weston": 11,
+    "Westport": 1,
+    "Wilmington": 9,
+    "Winchester": 1,
+    "Winthrop": 1,
+    "Woburn": 1,
+    "Worcester": 269,
+    "Wrentham": 1
+   }
+  }
+ ],
+ "forecast": {
+  "year": 2027,
+  "expected_new_towns": 32.1,
+  "new_towns_ci90": [
+   8,
+   67
+  ],
+  "towns": [
+   {
+    "town": "Saugus",
+    "p": 0.8572,
+    "ci90": [
+     0.4493,
+     0.995
+    ]
+   },
+   {
+    "town": "Webster",
+    "p": 0.6982,
+    "ci90": [
+     0.165,
+     0.9809
+    ]
+   },
+   {
+    "town": "Bedford",
+    "p": 0.6901,
+    "ci90": [
+     0.1796,
+     0.9771
+    ]
+   },
+   {
+    "town": "Middleborough",
+    "p": 0.641,
+    "ci90": [
+     0.1262,
+     0.9728
+    ]
+   },
+   {
+    "town": "Weymouth",
+    "p": 0.6371,
+    "ci90": [
+     0.1186,
+     0.9673
+    ]
+   },
+   {
+    "town": "Lynnfield",
+    "p": 0.6072,
+    "ci90": [
+     0.1169,
+     0.9648
+    ]
+   },
+   {
+    "town": "Tyngsborough",
+    "p": 0.6067,
+    "ci90": [
+     0.099,
+     0.9668
+    ]
+   },
+   {
+    "town": "Medfield",
+    "p": 0.6008,
+    "ci90": [
+     0.0991,
+     0.964
+    ]
+   },
+   {
+    "town": "Danvers",
+    "p": 0.5977,
+    "ci90": [
+     0.0965,
+     0.9637
+    ]
+   },
+   {
+    "town": "Acton",
+    "p": 0.5974,
+    "ci90": [
+     0.0969,
+     0.9675
+    ]
+   },
+   {
+    "town": "Sheffield",
+    "p": 0.5942,
+    "ci90": [
+     0.0839,
+     0.9666
+    ]
+   },
+   {
+    "town": "Bolton",
+    "p": 0.569,
+    "ci90": [
+     0.0876,
+     0.9511
+    ]
+   },
+   {
+    "town": "Brimfield",
+    "p": 0.5529,
+    "ci90": [
+     0.0923,
+     0.9403
+    ]
+   },
+   {
+    "town": "Millville",
+    "p": 0.5367,
+    "ci90": [
+     0.0578,
+     0.9522
+    ]
+   },
+   {
+    "town": "Dartmouth",
+    "p": 0.5363,
+    "ci90": [
+     0.0544,
+     0.9524
+    ]
+   },
+   {
+    "town": "Stoughton",
+    "p": 0.5359,
+    "ci90": [
+     0.0741,
+     0.948
+    ]
+   },
+   {
+    "town": "Sterling",
+    "p": 0.5187,
+    "ci90": [
+     0.0739,
+     0.9389
+    ]
+   },
+   {
+    "town": "Harvard",
+    "p": 0.5118,
+    "ci90": [
+     0.0738,
+     0.9309
+    ]
+   },
+   {
+    "town": "Abington",
+    "p": 0.4929,
+    "ci90": [
+     0.0518,
+     0.932
+    ]
+   },
+   {
+    "town": "Hatfield",
+    "p": 0.4833,
+    "ci90": [
+     0.0507,
+     0.9225
+    ]
+   },
+   {
+    "town": "Littleton",
+    "p": 0.4809,
+    "ci90": [
+     0.0492,
+     0.9198
+    ]
+   },
+   {
+    "town": "Southbridge",
+    "p": 0.453,
+    "ci90": [
+     0.0314,
+     0.9247
+    ]
+   },
+   {
+    "town": "Dover",
+    "p": 0.4137,
+    "ci90": [
+     0.0387,
+     0.8897
+    ]
+   },
+   {
+    "town": "Brookfield",
+    "p": 0.3956,
+    "ci90": [
+     0.0352,
+     0.8815
+    ]
+   },
+   {
+    "town": "North Reading",
+    "p": 0.3948,
+    "ci90": [
+     0.0339,
+     0.8831
+    ]
+   },
+   {
+    "town": "Ipswich",
+    "p": 0.3884,
+    "ci90": [
+     0.0179,
+     0.9009
+    ]
+   },
+   {
+    "town": "Leominster",
+    "p": 0.361,
+    "ci90": [
+     0.0297,
+     0.8427
+    ]
+   },
+   {
+    "town": "Holbrook",
+    "p": 0.3424,
+    "ci90": [
+     0.02,
+     0.8428
+    ]
+   },
+   {
+    "town": "Fairhaven",
+    "p": 0.3332,
+    "ci90": [
+     0.0123,
+     0.8682
+    ]
+   },
+   {
+    "town": "Rochester",
+    "p": 0.3311,
+    "ci90": [
+     0.0205,
+     0.8306
+    ]
+   },
+   {
+    "town": "Hanson",
+    "p": 0.328,
+    "ci90": [
+     0.0193,
+     0.8333
+    ]
+   },
+   {
+    "town": "Lancaster",
+    "p": 0.3275,
+    "ci90": [
+     0.0195,
+     0.8396
+    ]
+   },
+   {
+    "town": "Westport",
+    "p": 0.3252,
+    "ci90": [
+     0.0084,
+     0.878
+    ]
+   },
+   {
+    "town": "Kingston",
+    "p": 0.3249,
+    "ci90": [
+     0.0143,
+     0.8373
+    ]
+   },
+   {
+    "town": "Halifax",
+    "p": 0.3197,
+    "ci90": [
+     0.0197,
+     0.825
+    ]
+   },
+   {
+    "town": "Montgomery",
+    "p": 0.3012,
+    "ci90": [
+     0.0143,
+     0.8065
+    ]
+   },
+   {
+    "town": "Avon",
+    "p": 0.3012,
+    "ci90": [
+     0.0123,
+     0.8203
+    ]
+   },
+   {
+    "town": "Whately",
+    "p": 0.2959,
+    "ci90": [
+     0.0168,
+     0.7987
+    ]
+   },
+   {
+    "town": "Marblehead",
+    "p": 0.2923,
+    "ci90": [
+     0.005,
+     0.8585
+    ]
+   },
+   {
+    "town": "West Brookfield",
+    "p": 0.291,
+    "ci90": [
+     0.0193,
+     0.7831
+    ]
+   },
+   {
+    "town": "Holland",
+    "p": 0.2813,
+    "ci90": [
+     0.0087,
+     0.8208
+    ]
+   },
+   {
+    "town": "Wareham",
+    "p": 0.2683,
+    "ci90": [
+     0.0107,
+     0.7908
+    ]
+   },
+   {
+    "town": "Eastham",
+    "p": 0.2635,
+    "ci90": [
+     0.002,
+     0.866
+    ]
+   },
+   {
+    "town": "Beverly",
+    "p": 0.262,
+    "ci90": [
+     0.0071,
+     0.7955
+    ]
+   },
+   {
+    "town": "North Brookfield",
+    "p": 0.2589,
+    "ci90": [
+     0.0135,
+     0.7584
+    ]
+   },
+   {
+    "town": "Shutesbury",
+    "p": 0.2578,
+    "ci90": [
+     0.011,
+     0.7744
+    ]
+   },
+   {
+    "town": "Rowley",
+    "p": 0.2493,
+    "ci90": [
+     0.0072,
+     0.7812
+    ]
+   },
+   {
+    "town": "Georgetown",
+    "p": 0.2418,
+    "ci90": [
+     0.0064,
+     0.7788
+    ]
+   },
+   {
+    "town": "Acushnet",
+    "p": 0.2377,
+    "ci90": [
+     0.0078,
+     0.7397
+    ]
+   },
+   {
+    "town": "Hull",
+    "p": 0.2349,
+    "ci90": [
+     0.0037,
+     0.7748
+    ]
+   },
+   {
+    "town": "Rutland",
+    "p": 0.2333,
+    "ci90": [
+     0.0091,
+     0.7224
+    ]
+   },
+   {
+    "town": "Carver",
+    "p": 0.2232,
+    "ci90": [
+     0.0064,
+     0.7254
+    ]
+   },
+   {
+    "town": "Newburyport",
+    "p": 0.2208,
+    "ci90": [
+     0.0046,
+     0.7341
+    ]
+   },
+   {
+    "town": "Lee",
+    "p": 0.2208,
+    "ci90": [
+     0.0088,
+     0.698
+    ]
+   },
+   {
+    "town": "Leverett",
+    "p": 0.2181,
+    "ci90": [
+     0.0085,
+     0.7095
+    ]
+   },
+   {
+    "town": "Russell",
+    "p": 0.2175,
+    "ci90": [
+     0.0089,
+     0.6944
+    ]
+   },
+   {
+    "town": "Greenfield",
+    "p": 0.2168,
+    "ci90": [
+     0.0077,
+     0.6985
+    ]
+   },
+   {
+    "town": "Carlisle",
+    "p": 0.2159,
+    "ci90": [
+     0.0095,
+     0.71
+    ]
+   },
+   {
+    "town": "Alford",
+    "p": 0.2134,
+    "ci90": [
+     0.0052,
+     0.7283
+    ]
+   },
+   {
+    "town": "Deerfield",
+    "p": 0.2129,
+    "ci90": [
+     0.0084,
+     0.6828
+    ]
+   },
+   {
+    "town": "Truro",
+    "p": 0.2097,
+    "ci90": [
+     0.0009,
+     0.8014
+    ]
+   },
+   {
+    "town": "Rockland",
+    "p": 0.2092,
+    "ci90": [
+     0.008,
+     0.7048
+    ]
+   },
+   {
+    "town": "Montague",
+    "p": 0.2053,
+    "ci90": [
+     0.008,
+     0.6751
+    ]
+   },
+   {
+    "town": "Monterey",
+    "p": 0.2052,
+    "ci90": [
+     0.0062,
+     0.6995
+    ]
+   },
+   {
+    "town": "Wales",
+    "p": 0.2032,
+    "ci90": [
+     0.0033,
+     0.7445
+    ]
+   },
+   {
+    "town": "Groveland",
+    "p": 0.1874,
+    "ci90": [
+     0.0037,
+     0.6713
+    ]
+   },
+   {
+    "town": "Huntington",
+    "p": 0.1785,
+    "ci90": [
+     0.0071,
+     0.6173
+    ]
+   },
+   {
+    "town": "Merrimac",
+    "p": 0.173,
+    "ci90": [
+     0.0019,
+     0.6741
+    ]
+   },
+   {
+    "town": "Scituate",
+    "p": 0.1718,
+    "ci90": [
+     0.0031,
+     0.6327
+    ]
+   },
+   {
+    "town": "Cohasset",
+    "p": 0.1673,
+    "ci90": [
+     0.0023,
+     0.6496
+    ]
+   },
+   {
+    "town": "Pittsfield",
+    "p": 0.1671,
+    "ci90": [
+     0.0031,
+     0.6321
+    ]
+   },
+   {
+    "town": "Stockbridge",
+    "p": 0.1664,
+    "ci90": [
+     0.0045,
+     0.5999
+    ]
+   },
+   {
+    "town": "West Stockbridge",
+    "p": 0.1635,
+    "ci90": [
+     0.0034,
+     0.6084
+    ]
+   },
+   {
+    "town": "New Salem",
+    "p": 0.161,
+    "ci90": [
+     0.0055,
+     0.5919
+    ]
+   },
+   {
+    "town": "New Braintree",
+    "p": 0.1532,
+    "ci90": [
+     0.0049,
+     0.5733
+    ]
+   },
+   {
+    "town": "Wenham",
+    "p": 0.1492,
+    "ci90": [
+     0.0027,
+     0.5869
+    ]
+   },
+   {
+    "town": "Plympton",
+    "p": 0.149,
+    "ci90": [
+     0.0034,
+     0.569
+    ]
+   },
+   {
+    "town": "Hardwick",
+    "p": 0.1486,
+    "ci90": [
+     0.0043,
+     0.5573
+    ]
+   },
+   {
+    "town": "Hamilton",
+    "p": 0.1474,
+    "ci90": [
+     0.0024,
+     0.5988
+    ]
+   },
+   {
+    "town": "Mattapoisett",
+    "p": 0.1473,
+    "ci90": [
+     0.0024,
+     0.5674
+    ]
+   },
+   {
+    "town": "Oakham",
+    "p": 0.1463,
+    "ci90": [
+     0.0045,
+     0.5409
+    ]
+   },
+   {
+    "town": "Provincetown",
+    "p": 0.143,
+    "ci90": [
+     0.0002,
+     0.66
+    ]
+   },
+   {
+    "town": "Westhampton",
+    "p": 0.1361,
+    "ci90": [
+     0.0035,
+     0.5058
+    ]
+   },
+   {
+    "town": "Bourne",
+    "p": 0.133,
+    "ci90": [
+     0.0015,
+     0.546
+    ]
+   },
+   {
+    "town": "Athol",
+    "p": 0.1328,
+    "ci90": [
+     0.0033,
+     0.5156
+    ]
+   },
+   {
+    "town": "Newbury",
+    "p": 0.1209,
+    "ci90": [
+     0.0018,
+     0.5266
+    ]
+   },
+   {
+    "town": "West Newbury",
+    "p": 0.1181,
+    "ci90": [
+     0.0019,
+     0.4833
+    ]
+   },
+   {
+    "town": "Lunenburg",
+    "p": 0.1169,
+    "ci90": [
+     0.0027,
+     0.4871
+    ]
+   },
+   {
+    "town": "Groton",
+    "p": 0.1166,
+    "ci90": [
+     0.0026,
+     0.4745
+    ]
+   },
+   {
+    "town": "Lenox",
+    "p": 0.1088,
+    "ci90": [
+     0.0021,
+     0.4621
+    ]
+   },
+   {
+    "town": "Duxbury",
+    "p": 0.1084,
+    "ci90": [
+     0.0013,
+     0.4709
+    ]
+   },
+   {
+    "town": "Granville",
+    "p": 0.1041,
+    "ci90": [
+     0.0021,
+     0.4403
+    ]
+   },
+   {
+    "town": "Westminster",
+    "p": 0.1032,
+    "ci90": [
+     0.0026,
+     0.413
+    ]
+   },
+   {
+    "town": "Princeton",
+    "p": 0.1012,
+    "ci90": [
+     0.0021,
+     0.4239
+    ]
+   },
+   {
+    "town": "Sandisfield",
+    "p": 0.0983,
+    "ci90": [
+     0.0012,
+     0.4352
+    ]
+   },
+   {
+    "town": "Gardner",
+    "p": 0.0944,
+    "ci90": [
+     0.0018,
+     0.4129
+    ]
+   },
+   {
+    "town": "Ayer",
+    "p": 0.091,
+    "ci90": [
+     0.0014,
+     0.4075
+    ]
+   },
+   {
+    "town": "Norwell",
+    "p": 0.0886,
+    "ci90": [
+     0.0015,
+     0.3767
+    ]
+   },
+   {
+    "town": "Marion",
+    "p": 0.0848,
+    "ci90": [
+     0.0007,
+     0.386
+    ]
+   },
+   {
+    "town": "Amesbury",
+    "p": 0.0844,
+    "ci90": [
+     0.0005,
+     0.396
+    ]
+   },
+   {
+    "town": "Ashburnham",
+    "p": 0.0838,
+    "ci90": [
+     0.0016,
+     0.3594
+    ]
+   },
+   {
+    "town": "Salisbury",
+    "p": 0.0836,
+    "ci90": [
+     0.0002,
+     0.4167
+    ]
+   },
+   {
+    "town": "Orange",
+    "p": 0.083,
+    "ci90": [
+     0.0017,
+     0.3556
+    ]
+   },
+   {
+    "town": "Gloucester",
+    "p": 0.0829,
+    "ci90": [
+     0.0003,
+     0.3996
+    ]
+   },
+   {
+    "town": "Templeton",
+    "p": 0.0739,
+    "ci90": [
+     0.0013,
+     0.3345
+    ]
+   },
+   {
+    "town": "Williamsburg",
+    "p": 0.0731,
+    "ci90": [
+     0.0015,
+     0.2893
+    ]
+   },
+   {
+    "town": "Hanover",
+    "p": 0.0716,
+    "ci90": [
+     0.0008,
+     0.3279
+    ]
+   },
+   {
+    "town": "Otis",
+    "p": 0.0704,
+    "ci90": [
+     0.0011,
+     0.3071
+    ]
+   },
+   {
+    "town": "Pembroke",
+    "p": 0.0704,
+    "ci90": [
+     0.0012,
+     0.3022
+    ]
+   },
+   {
+    "town": "Tyringham",
+    "p": 0.0637,
+    "ci90": [
+     0.001,
+     0.2861
+    ]
+   },
+   {
+    "town": "Winchendon",
+    "p": 0.0606,
+    "ci90": [
+     0.0008,
+     0.2732
+    ]
+   },
+   {
+    "town": "Dennis",
+    "p": 0.0593,
+    "ci90": [
+     0.0001,
+     0.3023
+    ]
+   },
+   {
+    "town": "Barre",
+    "p": 0.0586,
+    "ci90": [
+     0.001,
+     0.2614
+    ]
+   },
+   {
+    "town": "Shirley",
+    "p": 0.0578,
+    "ci90": [
+     0.001,
+     0.2541
+    ]
+   },
+   {
+    "town": "Marshfield",
+    "p": 0.0565,
+    "ci90": [
+     0.0005,
+     0.2643
+    ]
+   },
+   {
+    "town": "Rockport",
+    "p": 0.0547,
+    "ci90": [
+     0.0,
+     0.316
+    ]
+   },
+   {
+    "town": "Ashby",
+    "p": 0.0532,
+    "ci90": [
+     0.0006,
+     0.2533
+    ]
+   },
+   {
+    "town": "Manchester-by-the-Sea",
+    "p": 0.052,
+    "ci90": [
+     0.0004,
+     0.231
+    ]
+   },
+   {
+    "town": "Pepperell",
+    "p": 0.0498,
+    "ci90": [
+     0.0003,
+     0.2367
+    ]
+   },
+   {
+    "town": "Barnstable",
+    "p": 0.0497,
+    "ci90": [
+     0.0001,
+     0.2502
+    ]
+   },
+   {
+    "town": "Erving",
+    "p": 0.0494,
+    "ci90": [
+     0.0006,
+     0.2293
+    ]
+   },
+   {
+    "town": "North Adams",
+    "p": 0.0473,
+    "ci90": [
+     0.0002,
+     0.2287
+    ]
+   },
+   {
+    "town": "Becket",
+    "p": 0.0464,
+    "ci90": [
+     0.0008,
+     0.1957
+    ]
+   },
+   {
+    "town": "Chester",
+    "p": 0.0463,
+    "ci90": [
+     0.0005,
+     0.211
+    ]
+   },
+   {
+    "town": "Sandwich",
+    "p": 0.0443,
+    "ci90": [
+     0.0001,
+     0.2271
+    ]
+   },
+   {
+    "town": "Yarmouth",
+    "p": 0.0432,
+    "ci90": [
+     0.0,
+     0.2332
+    ]
+   },
+   {
+    "town": "Orleans",
+    "p": 0.0423,
+    "ci90": [
+     0.0,
+     0.2158
+    ]
+   },
+   {
+    "town": "Brewster",
+    "p": 0.039,
+    "ci90": [
+     0.0,
+     0.195
+    ]
+   },
+   {
+    "town": "Hubbardston",
+    "p": 0.038,
+    "ci90": [
+     0.0007,
+     0.1663
+    ]
+   },
+   {
+    "town": "Dalton",
+    "p": 0.0372,
+    "ci90": [
+     0.0004,
+     0.1628
+    ]
+   },
+   {
+    "town": "Harwich",
+    "p": 0.0372,
+    "ci90": [
+     0.0,
+     0.1914
+    ]
+   },
+   {
+    "town": "Blandford",
+    "p": 0.037,
+    "ci90": [
+     0.0005,
+     0.1529
+    ]
+   },
+   {
+    "town": "Falmouth",
+    "p": 0.0365,
+    "ci90": [
+     0.0001,
+     0.1806
+    ]
+   },
+   {
+    "town": "Mashpee",
+    "p": 0.0353,
+    "ci90": [
+     0.0001,
+     0.1715
+    ]
+   },
+   {
+    "town": "Bernardston",
+    "p": 0.0347,
+    "ci90": [
+     0.0002,
+     0.1535
+    ]
+   },
+   {
+    "town": "Adams",
+    "p": 0.0342,
+    "ci90": [
+     0.0002,
+     0.1559
+    ]
+   },
+   {
+    "town": "Chatham",
+    "p": 0.0335,
+    "ci90": [
+     0.0,
+     0.1836
+    ]
+   },
+   {
+    "town": "Williamstown",
+    "p": 0.0314,
+    "ci90": [
+     0.0002,
+     0.1409
+    ]
+   },
+   {
+    "town": "Phillipston",
+    "p": 0.0307,
+    "ci90": [
+     0.0005,
+     0.1367
+    ]
+   },
+   {
+    "town": "Petersham",
+    "p": 0.0298,
+    "ci90": [
+     0.0004,
+     0.1254
+    ]
+   },
+   {
+    "town": "Richmond",
+    "p": 0.0292,
+    "ci90": [
+     0.0003,
+     0.1259
+    ]
+   },
+   {
+    "town": "Wendell",
+    "p": 0.029,
+    "ci90": [
+     0.0003,
+     0.1282
+    ]
+   },
+   {
+    "town": "Townsend",
+    "p": 0.0278,
+    "ci90": [
+     0.0003,
+     0.1247
+    ]
+   },
+   {
+    "town": "Shelburne",
+    "p": 0.0266,
+    "ci90": [
+     0.0003,
+     0.1208
+    ]
+   },
+   {
+    "town": "Tisbury",
+    "p": 0.0253,
+    "ci90": [
+     0.0,
+     0.1297
+    ]
+   },
+   {
+    "town": "Northfield",
+    "p": 0.025,
+    "ci90": [
+     0.0001,
+     0.1146
+    ]
+   },
+   {
+    "town": "Oak Bluffs",
+    "p": 0.0243,
+    "ci90": [
+     0.0,
+     0.1235
+    ]
+   },
+   {
+    "town": "Lanesborough",
+    "p": 0.0241,
+    "ci90": [
+     0.0001,
+     0.1105
+    ]
+   },
+   {
+    "town": "Buckland",
+    "p": 0.0234,
+    "ci90": [
+     0.0002,
+     0.1064
+    ]
+   },
+   {
+    "town": "Nantucket",
+    "p": 0.0233,
+    "ci90": [
+     0.0,
+     0.1259
+    ]
+   },
+   {
+    "town": "Gill",
+    "p": 0.0232,
+    "ci90": [
+     0.0002,
+     0.1025
+    ]
+   },
+   {
+    "town": "Conway",
+    "p": 0.0224,
+    "ci90": [
+     0.0003,
+     0.0939
+    ]
+   },
+   {
+    "town": "Dunstable",
+    "p": 0.0223,
+    "ci90": [
+     0.0001,
+     0.1034
+    ]
+   },
+   {
+    "town": "Hinsdale",
+    "p": 0.0214,
+    "ci90": [
+     0.0001,
+     0.099
+    ]
+   },
+   {
+    "town": "Tolland",
+    "p": 0.0208,
+    "ci90": [
+     0.0001,
+     0.0943
+    ]
+   },
+   {
+    "town": "Aquinnah",
+    "p": 0.0191,
+    "ci90": [
+     0.0,
+     0.0926
+    ]
+   },
+   {
+    "town": "Essex",
+    "p": 0.0187,
+    "ci90": [
+     0.0001,
+     0.0863
+    ]
+   },
+   {
+    "town": "Goshen",
+    "p": 0.0184,
+    "ci90": [
+     0.0002,
+     0.0815
+    ]
+   },
+   {
+    "town": "Chesterfield",
+    "p": 0.0169,
+    "ci90": [
+     0.0002,
+     0.0715
+    ]
+   },
+   {
+    "town": "Cheshire",
+    "p": 0.0167,
+    "ci90": [
+     0.0001,
+     0.0689
+    ]
+   },
+   {
+    "town": "Clarksburg",
+    "p": 0.0152,
+    "ci90": [
+     0.0,
+     0.0728
+    ]
+   },
+   {
+    "town": "Gosnold",
+    "p": 0.014,
+    "ci90": [
+     0.0,
+     0.0618
+    ]
+   },
+   {
+    "town": "Edgartown",
+    "p": 0.0133,
+    "ci90": [
+     0.0,
+     0.0574
+    ]
+   },
+   {
+    "town": "Ashfield",
+    "p": 0.0133,
+    "ci90": [
+     0.0001,
+     0.0537
+    ]
+   },
+   {
+    "town": "Leyden",
+    "p": 0.0121,
+    "ci90": [
+     0.0,
+     0.0524
+    ]
+   },
+   {
+    "town": "West Tisbury",
+    "p": 0.0117,
+    "ci90": [
+     0.0,
+     0.0528
+    ]
+   },
+   {
+    "town": "Worthington",
+    "p": 0.0116,
+    "ci90": [
+     0.0001,
+     0.0491
+    ]
+   },
+   {
+    "town": "Royalston",
+    "p": 0.0109,
+    "ci90": [
+     0.0001,
+     0.0453
+    ]
+   },
+   {
+    "town": "Cummington",
+    "p": 0.0106,
+    "ci90": [
+     0.0001,
+     0.0412
+    ]
+   },
+   {
+    "town": "Chilmark",
+    "p": 0.0106,
+    "ci90": [
+     0.0,
+     0.0404
+    ]
+   },
+   {
+    "town": "Charlemont",
+    "p": 0.0103,
+    "ci90": [
+     0.0001,
+     0.0439
+    ]
+   },
+   {
+    "town": "Florida",
+    "p": 0.0089,
+    "ci90": [
+     0.0,
+     0.0363
+    ]
+   },
+   {
+    "town": "Colrain",
+    "p": 0.0088,
+    "ci90": [
+     0.0,
+     0.0365
+    ]
+   },
+   {
+    "town": "Hancock",
+    "p": 0.0087,
+    "ci90": [
+     0.0,
+     0.036
+    ]
+   },
+   {
+    "town": "Warwick",
+    "p": 0.0083,
+    "ci90": [
+     0.0,
+     0.0335
+    ]
+   },
+   {
+    "town": "Middlefield",
+    "p": 0.0079,
+    "ci90": [
+     0.0,
+     0.0312
+    ]
+   },
+   {
+    "town": "Peru",
+    "p": 0.0078,
+    "ci90": [
+     0.0001,
+     0.0317
+    ]
+   },
+   {
+    "town": "Heath",
+    "p": 0.0077,
+    "ci90": [
+     0.0,
+     0.0332
+    ]
+   },
+   {
+    "town": "Washington",
+    "p": 0.007,
+    "ci90": [
+     0.0001,
+     0.0288
+    ]
+   },
+   {
+    "town": "Plainfield",
+    "p": 0.0069,
+    "ci90": [
+     0.0,
+     0.0301
+    ]
+   },
+   {
+    "town": "New Ashford",
+    "p": 0.0068,
+    "ci90": [
+     0.0,
+     0.0269
+    ]
+   },
+   {
+    "town": "Rowe",
+    "p": 0.0063,
+    "ci90": [
+     0.0,
+     0.025
+    ]
+   },
+   {
+    "town": "Windsor",
+    "p": 0.0058,
+    "ci90": [
+     0.0,
+     0.0225
+    ]
+   },
+   {
+    "town": "Monroe",
+    "p": 0.005,
+    "ci90": [
+     0.0,
+     0.0211
+    ]
+   },
+   {
+    "town": "Hawley",
+    "p": 0.0039,
+    "ci90": [
+     0.0,
+     0.0152
+    ]
+   },
+   {
+    "town": "Savoy",
+    "p": 0.0039,
+    "ci90": [
+     0.0,
+     0.0152
+    ]
+   }
+  ]
+ }
+}

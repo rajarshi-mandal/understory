@@ -1,0 +1,56 @@
+{
+ "property_id": "wright-farm",
+ "property_name": "Wright Farm",
+ "crs": "EPSG:26986",
+ "origin": [
+  220844.0,
+  915722.0
+ ],
+ "origin_corner": "upper_left",
+ "row_order": "north_to_south",
+ "cell_m": 2.0,
+ "width": 369,
+ "height": 353,
+ "bounds": [
+  220844.0,
+  915016.0,
+  221582.0,
+  915722.0
+ ],
+ "grid_source": "identical to habitat/wright-farm.json (origin, width, height)",
+ "bands": [
+  {
+   "name": "suit_oriental_bittersweet",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Learned habitat suitability for oriental_bittersweet: mean of MaxEnt and monotone boosted-tree cloglog outputs (relative occurrence index, not a probability of presence); 0 on lidar roofs and open-water polygons"
+  },
+  {
+   "name": "suit_burning_bush",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Learned habitat suitability for burning_bush: mean of MaxEnt and monotone boosted-tree cloglog outputs (relative occurrence index, not a probability of presence); 0 on lidar roofs and open-water polygons"
+  },
+  {
+   "name": "suit_knotweed",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Learned habitat suitability for knotweed: mean of MaxEnt and monotone boosted-tree cloglog outputs (relative occurrence index, not a probability of presence); 0 on lidar roofs and open-water polygons"
+  },
+  {
+   "name": "suit_tree_of_heaven",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Learned habitat suitability for tree_of_heaven: mean of MaxEnt and monotone boosted-tree cloglog outputs (relative occurrence index, not a probability of presence); 0 on lidar roofs and open-water polygons"
+  }
+ ],
+ "files": {
+  "npz": "wright-farm.npz",
+  "geotiff": "wright-farm.tif",
+  "components": "wright-farm_components.npz"
+ },
+ "model": {
+  "model_card": "model_card.json"
+ },
+ "generated_at": "2026-10-13T01:04:14+00:00"
+}

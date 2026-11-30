@@ -1,0 +1,56 @@
+{
+ "property_ids": [
+  "turning-mill-pond",
+  "wright-farm"
+ ],
+ "date": "2026-10-17",
+ "volunteers": [
+  {
+   "id": "v-rajarshi",
+   "name": "Rajarshi",
+   "skills": [
+    "hand_pull",
+    "cut"
+   ],
+   "start_node": null
+  },
+  {
+   "id": "v-maya",
+   "name": "Maya",
+   "skills": [
+    "hand_pull",
+    "cut"
+   ],
+   "start_node": null
+  },
+  {
+   "id": "v-theo",
+   "name": "Theo",
+   "skills": [
+    "cut",
+    "herbicide_licensed"
+   ],
+   "start_node": null
+  },
+  {
+   "id": "v-emma",
+   "name": "Emma",
+   "skills": [
+    "hand_pull",
+    "cut",
+    "herbicide_licensed"
+   ],
+   "start_node": null
+  },
+  {
+   "id": "v-jonah",
+   "name": "Jonah",
+   "skills": [
+    "hand_pull"
+   ],
+   "start_node": null
+  }
+ ],
+ "minutes_available": 120,
+ "objective": "prevented_spread"
+}

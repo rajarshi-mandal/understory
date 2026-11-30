@@ -1,0 +1,6 @@
+next-env.d.ts
+
+/public/photos/volunteers/
+/public/photos/crew/
+
+/public/vendor/

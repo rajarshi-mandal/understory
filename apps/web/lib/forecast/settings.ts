@@ -1,0 +1,5 @@
+export const FORECAST_BASE_YEAR = 2026;
+export const FORECAST_YEARS = [1, 2, 3, 4, 5];
+export const FORECAST_LAST_YEAR = FORECAST_BASE_YEAR + FORECAST_YEARS.at(-1)!;
+export const FORECAST_SIMULATIONS = 200;
+export const FORECAST_SEED = 2026;

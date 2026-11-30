@@ -1,0 +1,479 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "demo-tmp-toh-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.233114,
+          42.472587
+        ]
+      },
+      "properties": {
+        "id": "demo-tmp-toh-01",
+        "property_id": "turning-mill-pond",
+        "species": "tree_of_heaven",
+        "status": "active",
+        "area_m2": 22.0,
+        "height_m": 6.5,
+        "phenology": {
+          "fruiting": null,
+          "colored_leaves": true
+        },
+        "observed_at": "2026-10-04T10:30:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-tmp-slf-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.233133,
+          42.472598
+        ]
+      },
+      "properties": {
+        "id": "demo-tmp-slf-01",
+        "property_id": "turning-mill-pond",
+        "species": "slf_egg_mass",
+        "status": "active",
+        "area_m2": 0.5,
+        "height_m": null,
+        "phenology": {
+          "fruiting": null,
+          "colored_leaves": null
+        },
+        "observed_at": "2026-10-08T15:20:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-tmp-bittersweet-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.233803,
+          42.472898
+        ]
+      },
+      "properties": {
+        "id": "demo-tmp-bittersweet-02",
+        "property_id": "turning-mill-pond",
+        "species": "oriental_bittersweet",
+        "status": "active",
+        "area_m2": 31.0,
+        "height_m": 3.0,
+        "phenology": {
+          "fruiting": true,
+          "colored_leaves": true
+        },
+        "observed_at": "2026-10-04T10:30:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-tmp-burningbush-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.234953,
+          42.472889
+        ]
+      },
+      "properties": {
+        "id": "demo-tmp-burningbush-01",
+        "property_id": "turning-mill-pond",
+        "species": "burning_bush",
+        "status": "active",
+        "area_m2": 9.0,
+        "height_m": 1.6,
+        "phenology": {
+          "fruiting": true,
+          "colored_leaves": true
+        },
+        "observed_at": "2026-10-04T10:30:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-tmp-knotweed-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.23587,
+          42.472364
+        ]
+      },
+      "properties": {
+        "id": "demo-tmp-knotweed-03",
+        "property_id": "turning-mill-pond",
+        "species": "knotweed",
+        "status": "treated",
+        "area_m2": 64.0,
+        "height_m": 2.1,
+        "phenology": {
+          "fruiting": null,
+          "colored_leaves": null
+        },
+        "observed_at": "2026-08-23T09:40:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-wf-bittersweet-01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.242555,
+              42.489118
+            ],
+            [
+              -71.242565,
+              42.489152
+            ],
+            [
+              -71.2426,
+              42.489176
+            ],
+            [
+              -71.242649,
+              42.489185
+            ],
+            [
+              -71.242692,
+              42.489165
+            ],
+            [
+              -71.242723,
+              42.489137
+            ],
+            [
+              -71.242694,
+              42.489105
+            ],
+            [
+              -71.242685,
+              42.489076
+            ],
+            [
+              -71.242649,
+              42.489051
+            ],
+            [
+              -71.242602,
+              42.489063
+            ],
+            [
+              -71.24256,
+              42.489082
+            ],
+            [
+              -71.242555,
+              42.489118
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "demo-wf-bittersweet-01",
+        "property_id": "wright-farm",
+        "species": "oriental_bittersweet",
+        "status": "active",
+        "area_m2": 139.9,
+        "height_m": 4.0,
+        "phenology": {
+          "fruiting": true,
+          "colored_leaves": true
+        },
+        "observed_at": "2026-10-04T10:30:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-wf-bittersweet-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.241022,
+          42.487806
+        ]
+      },
+      "properties": {
+        "id": "demo-wf-bittersweet-02",
+        "property_id": "wright-farm",
+        "species": "oriental_bittersweet",
+        "status": "active",
+        "area_m2": 38.0,
+        "height_m": 2.2,
+        "phenology": {
+          "fruiting": true,
+          "colored_leaves": true
+        },
+        "observed_at": "2026-10-04T10:30:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-wf-burningbush-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.240718,
+          42.489309
+        ]
+      },
+      "properties": {
+        "id": "demo-wf-burningbush-01",
+        "property_id": "wright-farm",
+        "species": "burning_bush",
+        "status": "active",
+        "area_m2": 18.0,
+        "height_m": 1.8,
+        "phenology": {
+          "fruiting": true,
+          "colored_leaves": true
+        },
+        "observed_at": "2026-10-04T10:30:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-wf-toh-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.241179,
+          42.487448
+        ]
+      },
+      "properties": {
+        "id": "demo-wf-toh-01",
+        "property_id": "wright-farm",
+        "species": "tree_of_heaven",
+        "status": "active",
+        "area_m2": 30.0,
+        "height_m": 8.0,
+        "phenology": {
+          "fruiting": null,
+          "colored_leaves": true
+        },
+        "observed_at": "2026-10-04T10:30:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-wf-slf-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.241209,
+          42.487419
+        ]
+      },
+      "properties": {
+        "id": "demo-wf-slf-01",
+        "property_id": "wright-farm",
+        "species": "slf_adult",
+        "status": "active",
+        "area_m2": 1.0,
+        "height_m": null,
+        "phenology": {
+          "fruiting": null,
+          "colored_leaves": null
+        },
+        "observed_at": "2026-10-09T16:05:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-wf-burningbush-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.240216,
+          42.488265
+        ]
+      },
+      "properties": {
+        "id": "demo-wf-burningbush-02",
+        "property_id": "wright-farm",
+        "species": "burning_bush",
+        "status": "cleared",
+        "area_m2": 6.0,
+        "height_m": 0.8,
+        "phenology": {
+          "fruiting": null,
+          "colored_leaves": null
+        },
+        "observed_at": "2026-07-12T10:00:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-hw-burningbush-01",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.233546,
+              42.430245
+            ],
+            [
+              -71.233557,
+              42.430266
+            ],
+            [
+              -71.233581,
+              42.430276
+            ],
+            [
+              -71.233609,
+              42.430291
+            ],
+            [
+              -71.233628,
+              42.430269
+            ],
+            [
+              -71.233653,
+              42.430256
+            ],
+            [
+              -71.233662,
+              42.430232
+            ],
+            [
+              -71.233629,
+              42.43022
+            ],
+            [
+              -71.233608,
+              42.430204
+            ],
+            [
+              -71.233576,
+              42.430206
+            ],
+            [
+              -71.233563,
+              42.430228
+            ],
+            [
+              -71.233546,
+              42.430245
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "id": "demo-hw-burningbush-01",
+        "property_id": "hayden-woods",
+        "species": "burning_bush",
+        "status": "active",
+        "area_m2": 55.1,
+        "height_m": 1.9,
+        "phenology": {
+          "fruiting": true,
+          "colored_leaves": true
+        },
+        "observed_at": "2026-10-04T10:30:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-hw-bittersweet-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.239908,
+          42.425959
+        ]
+      },
+      "properties": {
+        "id": "demo-hw-bittersweet-01",
+        "property_id": "hayden-woods",
+        "species": "oriental_bittersweet",
+        "status": "active",
+        "area_m2": 72.0,
+        "height_m": 5.0,
+        "phenology": {
+          "fruiting": true,
+          "colored_leaves": true
+        },
+        "observed_at": "2026-10-04T10:30:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "demo-hw-knotweed-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.237947,
+          42.425755
+        ]
+      },
+      "properties": {
+        "id": "demo-hw-knotweed-01",
+        "property_id": "hayden-woods",
+        "species": "knotweed",
+        "status": "monitoring",
+        "area_m2": 26.0,
+        "height_m": 1.7,
+        "phenology": {
+          "fruiting": null,
+          "colored_leaves": null
+        },
+        "observed_at": "2026-09-20T11:15:00-04:00",
+        "photos": [],
+        "decision": null,
+        "source": "manual"
+      }
+    }
+  ]
+}

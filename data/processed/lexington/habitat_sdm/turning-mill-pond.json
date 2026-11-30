@@ -1,0 +1,56 @@
+{
+ "property_id": "turning-mill-pond",
+ "property_name": "Turning Mill Pond",
+ "crs": "EPSG:26986",
+ "origin": [
+  221412.0,
+  913972.0
+ ],
+ "origin_corner": "upper_left",
+ "row_order": "north_to_south",
+ "cell_m": 2.0,
+ "width": 639,
+ "height": 344,
+ "bounds": [
+  221412.0,
+  913284.0,
+  222690.0,
+  913972.0
+ ],
+ "grid_source": "identical to habitat/turning-mill-pond.json (origin, width, height)",
+ "bands": [
+  {
+   "name": "suit_oriental_bittersweet",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Learned habitat suitability for oriental_bittersweet: mean of MaxEnt and monotone boosted-tree cloglog outputs (relative occurrence index, not a probability of presence); 0 on lidar roofs and open-water polygons"
+  },
+  {
+   "name": "suit_burning_bush",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Learned habitat suitability for burning_bush: mean of MaxEnt and monotone boosted-tree cloglog outputs (relative occurrence index, not a probability of presence); 0 on lidar roofs and open-water polygons"
+  },
+  {
+   "name": "suit_knotweed",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Learned habitat suitability for knotweed: mean of MaxEnt and monotone boosted-tree cloglog outputs (relative occurrence index, not a probability of presence); 0 on lidar roofs and open-water polygons"
+  },
+  {
+   "name": "suit_tree_of_heaven",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Learned habitat suitability for tree_of_heaven: mean of MaxEnt and monotone boosted-tree cloglog outputs (relative occurrence index, not a probability of presence); 0 on lidar roofs and open-water polygons"
+  }
+ ],
+ "files": {
+  "npz": "turning-mill-pond.npz",
+  "geotiff": "turning-mill-pond.tif",
+  "components": "turning-mill-pond_components.npz"
+ },
+ "model": {
+  "model_card": "model_card.json"
+ },
+ "generated_at": "2026-10-13T01:04:17+00:00"
+}

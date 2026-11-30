@@ -1,0 +1,173 @@
+{
+ "property_id": "hayden-woods",
+ "property_name": "Hayden Woods",
+ "crs": "EPSG:26986",
+ "origin": [
+  220808.0,
+  909236.0
+ ],
+ "origin_corner": "upper_left",
+ "row_order": "north_to_south",
+ "cell_m": 2.0,
+ "width": 763,
+ "height": 679,
+ "bounds": [
+  220808.0,
+  907878.0,
+  222334.0,
+  909236.0
+ ],
+ "buffer_m": 200.0,
+ "bands": [
+  {
+   "name": "canopy_height_m",
+   "dtype": "float32",
+   "units": "m",
+   "description": "Canopy height model (max vegetation return - DTM), USGS 3DEP 2021 lidar"
+  },
+  {
+   "name": "canopy_cover",
+   "dtype": "float32",
+   "units": "fraction",
+   "description": "Share of cells within 10 m with canopy >= 5 m"
+  },
+  {
+   "name": "forest",
+   "dtype": "uint8",
+   "units": "0/1",
+   "description": "Forest: canopy_cover >= 0.5, gaps < 400 m2 filled, patches < 500 m2 removed"
+  },
+  {
+   "name": "dist_forest_edge_m",
+   "dtype": "float32",
+   "units": "m",
+   "description": "Distance to the forest/non-forest boundary (either side)"
+  },
+  {
+   "name": "water_wetland",
+   "dtype": "uint8",
+   "units": "class",
+   "description": "0 upland, 1 vegetated wetland (MassDEP), 2 open water or stream (MassGIS hydrography)"
+  },
+  {
+   "name": "dist_water_m",
+   "dtype": "float32",
+   "units": "m",
+   "description": "Distance to open water or a stream channel"
+  },
+  {
+   "name": "landcover",
+   "dtype": "uint8",
+   "units": "code",
+   "description": "MassGIS Land Cover/Land Use 2016 COVERCODE (C-CAP); see landcover_classes"
+  },
+  {
+   "name": "building",
+   "dtype": "uint8",
+   "units": "0/1",
+   "description": "Building (>= 2 lidar class-6 returns per cell)"
+  },
+  {
+   "name": "dist_building_m",
+   "dtype": "float32",
+   "units": "m",
+   "description": "Distance to an OpenStreetMap building footprint"
+  },
+  {
+   "name": "dist_trail_m",
+   "dtype": "float32",
+   "units": "m",
+   "description": "Distance to a trail (trails.geojson)"
+  },
+  {
+   "name": "dist_road_m",
+   "dtype": "float32",
+   "units": "m",
+   "description": "Distance to an OpenStreetMap road (driveways and parking aisles excluded)"
+  },
+  {
+   "name": "dtm_m",
+   "dtype": "float32",
+   "units": "m NAVD88",
+   "description": "Bare-earth elevation (mean ground return, gaps interpolated)"
+  },
+  {
+   "name": "in_property",
+   "dtype": "uint8",
+   "units": "0/1",
+   "description": "Cell centre inside the property polygon"
+  },
+  {
+   "name": "suitability_oriental_bittersweet",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Habitat suitability for oriental_bittersweet (habitat_rules.oriental_bittersweet)"
+  },
+  {
+   "name": "suitability_burning_bush",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Habitat suitability for burning_bush (habitat_rules.burning_bush)"
+  },
+  {
+   "name": "suitability_knotweed",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Habitat suitability for knotweed (habitat_rules.knotweed)"
+  },
+  {
+   "name": "suitability_tree_of_heaven",
+   "dtype": "float32",
+   "units": "0-1",
+   "description": "Habitat suitability for tree_of_heaven (habitat_rules.tree_of_heaven)"
+  }
+ ],
+ "files": {
+  "geotiff": "hayden-woods.tif",
+  "npz": "hayden-woods.npz",
+  "preview": "hayden-woods.png"
+ },
+ "landcover_classes": {
+  "0": "No data",
+  "2": "Impervious",
+  "5": "Developed Open Space",
+  "6": "Cultivated",
+  "7": "Pasture/Hay",
+  "8": "Grassland",
+  "9": "Deciduous Forest",
+  "10": "Evergreen Forest",
+  "12": "Scrub/Shrub",
+  "13": "Palustrine Forested Wetland",
+  "14": "Palustrine Scrub/Shrub Wetland",
+  "15": "Palustrine Emergent Wetland",
+  "20": "Bare Land",
+  "21": "Water",
+  "22": "Palustrine Aquatic Bed"
+ },
+ "lidar": {
+  "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/MA_CentralEastern_1_2021",
+  "acquired": [
+   "2021-03-20",
+   "2021-03-20"
+  ],
+  "leaf_off": true
+ },
+ "sources": {
+  "wetlands": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/DEP_Wetlands_FieldMaps/FeatureServer/1",
+  "lakes": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/Massachusetts_Water_Features_NoLabels/FeatureServer/6",
+  "streams": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/Massachusetts_Water_Features_NoLabels/FeatureServer/5",
+  "landcover": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/LandCoverLandUse2016/FeatureServer/0",
+  "osm": "OpenStreetMap via Overpass (ODbL)",
+  "trails": "trails.geojson"
+ },
+ "parameters": {
+  "tree_height_m": 5.0,
+  "cover_radius_m": 10.0,
+  "forest_min_cover": 0.5,
+  "forest_min_gap_m2": 400.0,
+  "forest_min_patch_m2": 500.0,
+  "max_distance_m": 1000.0,
+  "edge_scale_m": 30.0
+ },
+ "generated_at": "2026-10-12T23:53:12+00:00"
+}

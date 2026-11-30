@@ -1,0 +1,88 @@
+name: Understory
+
+options:
+  bundleIdPrefix: com.rajarshimandal
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+  groupSortPosition: top
+  xcodeVersion: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "0.9.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+
+packages:
+  UnderstorySim:
+    path: ../../core/sim/swift
+
+targets:
+  Understory:
+    type: application
+    platform: iOS
+    sources:
+      - path: Understory
+        excludes:
+          - Resources/Habitat
+      - path: Understory/Resources/Habitat
+        type: folder
+        buildPhase: resources
+        optional: true
+    dependencies:
+      - package: UnderstorySim
+    info:
+      path: Understory/Info.plist
+      properties:
+        CFBundleDisplayName: Understory
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        UIApplicationSupportsIndirectInputEvents: true
+        UIAppFonts:
+          - Fraunces-Variable.ttf
+          - ChivoMono-Variable.ttf
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        CFBundleURLTypes:
+          - CFBundleURLName: com.rajarshimandal.understory
+            CFBundleURLSchemes: [understory]
+        NSCameraUsageDescription: Understory uses the camera to identify invasive plants and spotted lanternflies, to measure patches in AR, and to rephotograph patches from the same spot.
+        NSLocationWhenInUseUsageDescription: Understory tags each patch with its location so your crew can find it again and plan removal workdays.
+        NSLocalNetworkUsageDescription: Understory syncs patches and asks for workday plans from the Understory server on your crew's laptop.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_NAME: Understory
+        PRODUCT_BUNDLE_IDENTIFIER: com.rajarshimandal.understory
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+        ENABLE_PREVIEWS: YES
+        SWIFT_EMIT_LOC_STRINGS: YES
+        COREML_CODEGEN_LANGUAGE: None
+
+schemes:
+  Understory:
+    build:
+      targets:
+        Understory: all
+    run:
+      config: Debug
+    archive:
+      config: Release

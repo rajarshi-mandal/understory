@@ -1,0 +1,2686 @@
+{
+  "version": 1,
+  "max_digital_zoom": 2.0,
+  "min_sharpness": 0.002088951812417431,
+  "sharpness_quantile": 0.01,
+  "sharpness_calibration": "1% quantile over the 9033 Massachusetts non-target photos the shipped PULL threshold is calibrated on",
+  "sharpness_definition": {
+    "name": "variance of the Laplacian of luma at the model's input scale",
+    "input": "the photo's 8-bit RGB pixels (sRGB as decoded) after applying the EXIF orientation (skipping it changes the value by < 0.1%: the statistic is rotation-invariant up to resampling rounding and a 1-px crop offset)",
+    "grayscale": "Y = (0.299 R + 0.587 G + 0.114 B) / 255 in double precision, no rounding. Luma is linear and so is the resize, so Y may be computed before the resize (cheaper) or after it",
+    "resize": "scale so the shorter side S becomes 256 and the longer side L becomes round(L * 256 / S); skip if S is already 256. Separable Keys cubic convolution with a = -0.5 (Catmull-Rom), antialiased: for a scale factor f = in / out per axis, output pixel i has centre c = (i + 0.5) * f, the taps are input pixels j = int(c - 2 max(f, 1) + 0.5) ... int(c + 2 max(f, 1) + 0.5) - 1 clipped to the image, weights k((j - c + 0.5) / max(f, 1)) renormalised to sum 1, where k(x) = 1.5|x|^3 - 2.5|x|^2 + 1 for |x| < 1, -0.5|x|^3 + 2.5|x|^2 - 4|x| + 2 for 1 <= |x| < 2, else 0 (Pillow's BICUBIC coefficients); double precision, no rounding between the two passes. Other filters change the value a lot (Lanczos +20 to +30%, bilinear -30 to -40% on the fixtures), so do not substitute one",
+    "crop": "centre 256 x 256 of the resized image: left = (w - 256) // 2, top = (h - 256) // 2",
+    "laplacian": "3 x 3 kernel [[0, 1, 0], [1, -4, 1], [0, 1, 0]] at every pixel; a neighbour outside the 256 x 256 crop takes the value of the nearest edge pixel (replicate)",
+    "statistic": "population variance (divide by 65,536) of the Laplacian over all 256 x 256 pixels",
+    "tolerance": "crop256.png fixtures (grayscale + Laplacian + variance only): 1e-6 relative. source.png fixtures (the full definition, including the resize): 1% relative",
+    "reference": "research/vision/capture_gate.py: sharpness(); fixtures in research/vision/capture_gate_fixtures/"
+  },
+  "zoom_definition": {
+    "zoom": "camera-UI zoom = EXIF FocalLengthIn35mmFilm / focal35 of the phone's 1x camera (main_camera_focal35mm[EXIF Model], default 26 mm for other iPhones)",
+    "in_app_capture": "videoZoomFactor * displayVideoZoomFactorMultiplier of the AVCaptureDevice (equal to the above for the same shot; prefer the EXIF route so imports and captures share one code path)",
+    "fallback": "no FocalLengthIn35mmFilm or not an Apple camera: EXIF DigitalZoomRatio (a lower bound: on iPhones it is relative to the active lens or 2x crop)",
+    "missing": "no zoom metadata at all: rule 1 is skipped; rule 2 (sharpness) still applies",
+    "gate": "fails when zoom > max_digital_zoom"
+  },
+  "main_camera_focal35mm": {
+    "iPhone 13": 26,
+    "iPhone 13 mini": 26,
+    "iPhone 13 Pro": 26,
+    "iPhone 13 Pro Max": 26,
+    "iPhone 14": 26,
+    "iPhone 14 Plus": 26,
+    "iPhone 14 Pro": 24,
+    "iPhone 14 Pro Max": 24,
+    "iPhone 15": 26,
+    "iPhone 15 Plus": 26,
+    "iPhone 15 Pro": 24,
+    "iPhone 15 Pro Max": 24,
+    "iPhone 16": 26,
+    "iPhone 16 Plus": 26,
+    "iPhone 16e": 26,
+    "iPhone 16 Pro": 24,
+    "iPhone 16 Pro Max": 24
+  },
+  "default_iphone_focal35mm": 26,
+  "ma_sharpness_quantiles": {
+    "0.001": 0.0008502329459775791,
+    "0.01": 0.00208724632975336,
+    "0.05": 0.0047308544501081734,
+    "0.25": 0.016679890048541857,
+    "0.5": 0.04017629014391528
+  },
+  "ma_share_gated": {
+    "all": 0.010125390004120799,
+    "invasive_other": 0.010245265445513815,
+    "lookalike": 0.011348464619492658,
+    "native_background": 0.008812513769552765,
+    "target": 0.010141559264736952
+  },
+  "preregistration": {
+    "defined_at_utc": "2026-10-16T04:57:59.775393+00:00",
+    "blind_labels_present": false,
+    "blind_labels_path": "data/external/field_photos/session-1/blind_labels.csv",
+    "note": "rules and threshold fixed from MA iNaturalist photos and label-free field diagnostics; no field label was read",
+    "sha256_of_rule": "bb16a533cc51b5458c178b1af4f5f92892a94e82a13b0cb41a388ac3ad75e7e9"
+  },
+  "ma_pull_test": {
+    "student_bioclip_coreml_mlp4": {
+      "no_gate": {
+        "n_blocks": 59,
+        "folds": [
+          {
+            "fold": 0,
+            "n_cal_nontarget": 3466,
+            "tau": 0.7540993994689416,
+            "n_test": 2129,
+            "p_pull_given_nontarget": 0.007462686567164179
+          },
+          {
+            "fold": 1,
+            "n_cal_nontarget": 2573,
+            "tau": 0.6132143262220779,
+            "n_test": 3789,
+            "p_pull_given_nontarget": 0.015262860373092142
+          },
+          {
+            "fold": 2,
+            "n_cal_nontarget": 3618,
+            "tau": 0.5940182256563276,
+            "n_test": 4520,
+            "p_pull_given_nontarget": 0.018529241459177764
+          },
+          {
+            "fold": 3,
+            "n_cal_nontarget": 3611,
+            "tau": 0.7893748705464532,
+            "n_test": 2694,
+            "p_pull_given_nontarget": 0.0017006802721088435
+          },
+          {
+            "fold": 4,
+            "n_cal_nontarget": 3687,
+            "tau": 0.7893748705464532,
+            "n_test": 3855,
+            "p_pull_given_nontarget": 0.0022213994816734544
+          }
+        ],
+        "p_pull_given_nontarget": [
+          0.008413594597586626,
+          0.0044928217858997655,
+          0.014408571661940933
+        ],
+        "p_pull_given_target": [
+          0.9345024297485739,
+          0.922213810393904,
+          0.945166123801358
+        ],
+        "observed_fdr_among_pulls": 0.01676963812886143,
+        "nontarget_class_pull": {
+          "american_bittersweet": {
+            "n": 5,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "staghorn_sumac": {
+            "n": 372,
+            "rate": [
+              0.021505376344086023,
+              0.008261655587495514,
+              0.0366249052387982
+            ]
+          },
+          "smooth_sumac": {
+            "n": 692,
+            "rate": [
+              0.008670520231213872,
+              0.0027772988505747136,
+              0.01632229897358563
+            ]
+          },
+          "black_walnut": {
+            "n": 100,
+            "rate": [
+              0.02,
+              0.0,
+              0.049586776859504134
+            ]
+          },
+          "white_ash": {
+            "n": 821,
+            "rate": [
+              0.001218026796589525,
+              0.0,
+              0.00776736806316346
+            ]
+          },
+          "highbush_blueberry": {
+            "n": 674,
+            "rate": [
+              0.026706231454005934,
+              0.0062890613429697,
+              0.05241406426537714
+            ]
+          },
+          "virginia_creeper": {
+            "n": 295,
+            "rate": [
+              0.006779661016949152,
+              0.0,
+              0.017185103271144708
+            ]
+          },
+          "poison_ivy": {
+            "n": 531,
+            "rate": [
+              0.030131826741996232,
+              0.0022773901283956463,
+              0.06799988154465762
+            ]
+          },
+          "grape": {
+            "n": 176,
+            "rate": [
+              0.011363636363636364,
+              0.0,
+              0.030303030303030304
+            ]
+          },
+          "greenbrier": {
+            "n": 685,
+            "rate": [
+              0.00583941605839416,
+              0.00130881508618922,
+              0.01294709212232376
+            ]
+          },
+          "spongy_moth_egg_mass": {
+            "n": 143,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "red_maple": {
+            "n": 203,
+            "rate": [
+              0.009852216748768473,
+              0.0,
+              0.027973661852166515
+            ]
+          },
+          "sugar_maple": {
+            "n": 214,
+            "rate": [
+              0.004672897196261682,
+              0.0,
+              0.022733803552769036
+            ]
+          },
+          "northern_red_oak": {
+            "n": 449,
+            "rate": [
+              0.0022271714922048997,
+              0.0,
+              0.03508771929824561
+            ]
+          },
+          "white_oak": {
+            "n": 714,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "eastern_white_pine": {
+            "n": 230,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "black_cherry": {
+            "n": 304,
+            "rate": [
+              0.003289473684210526,
+              0.0,
+              0.015151515151515152
+            ]
+          },
+          "sassafras": {
+            "n": 250,
+            "rate": [
+              0.012,
+              0.0,
+              0.027973661852166515
+            ]
+          },
+          "witch_hazel": {
+            "n": 333,
+            "rate": [
+              0.006006006006006006,
+              0.0,
+              0.017395118230358483
+            ]
+          },
+          "gray_birch": {
+            "n": 322,
+            "rate": [
+              0.006211180124223602,
+              0.0,
+              0.0162879755593877
+            ]
+          },
+          "american_beech": {
+            "n": 125,
+            "rate": [
+              0.008,
+              0.0,
+              0.024
+            ]
+          },
+          "eastern_hemlock": {
+            "n": 269,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "cinnamon_fern": {
+            "n": 297,
+            "rate": [
+              0.003367003367003367,
+              0.0,
+              0.011527654622035022
+            ]
+          },
+          "goldenrod": {
+            "n": 151,
+            "rate": [
+              0.006622516556291391,
+              0.0,
+              0.02210251688152239
+            ]
+          },
+          "silky_dogwood": {
+            "n": 165,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "arrowwood": {
+            "n": 234,
+            "rate": [
+              0.008547008547008548,
+              0.0,
+              0.021647374364765656
+            ]
+          },
+          "spicebush": {
+            "n": 279,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "decisions": {
+          "by_true_group": {
+            "target": {
+              "n": 4733,
+              "dont_pull": [
+                0.03126980773293894,
+                0.02452081497415168,
+                0.03864962118268231
+              ],
+              "inspect": [
+                0.023663638284386224,
+                0.01876672210501159,
+                0.029085380019393505
+              ],
+              "pull": [
+                0.9345024297485739,
+                0.922213810393904,
+                0.945166123801358
+              ],
+              "other_invasive": [
+                0.010564124234100993,
+                0.0076492034083955876,
+                0.013561975702802313
+              ]
+            },
+            "nontarget": {
+              "n": 9033,
+              "dont_pull": [
+                0.9724344071736964,
+                0.9578910303928836,
+                0.9823452909005318
+              ],
+              "inspect": [
+                0.006863721908557511,
+                0.0038230576083702677,
+                0.01200858771951912
+              ],
+              "pull": [
+                0.008413594597586626,
+                0.0044928217858997655,
+                0.014408571661940933
+              ],
+              "other_invasive": [
+                0.012288276320159415,
+                0.008402499496680853,
+                0.017588042283442937
+              ]
+            },
+            "invasive_other": {
+              "n": 3221,
+              "dont_pull": [
+                0.035703197764669355,
+                0.02650057606498795,
+                0.04687354648427311
+              ],
+              "inspect": [
+                0.009934802856255821,
+                0.00625442976094424,
+                0.014085155102393498
+              ],
+              "pull": [
+                0.010245265445513815,
+                0.006869758108436461,
+                0.013973949002789761
+              ],
+              "other_invasive": [
+                0.944116733933561,
+                0.9306637350624591,
+                0.9558084683958858
+              ]
+            }
+          },
+          "p_pull_given_nontarget": [
+            0.008413594597586626,
+            0.0044928217858997655,
+            0.014408571661940933
+          ],
+          "p_pull_given_target": [
+            0.9345024297485739,
+            0.922213810393904,
+            0.945166123801358
+          ],
+          "p_dont_pull_given_target": [
+            0.03126980773293894,
+            0.02452081497415168,
+            0.03864962118268231
+          ],
+          "inspect_rate": [
+            0.012126920586330723,
+            0.008898966338137292,
+            0.01590615219708161
+          ],
+          "observed_fdr_among_pulls": 0.01676963812886143,
+          "n_pull": 4532,
+          "n_nontarget": 9033,
+          "n_target": 4733,
+          "by_group": {
+            "target": {
+              "dont_pull": 0.03126980773293894,
+              "inspect": 0.023663638284386224,
+              "pull": 0.9345024297485739,
+              "other_invasive": 0.010564124234100993
+            },
+            "lookalike": {
+              "dont_pull": 0.9630618602581219,
+              "inspect": 0.009345794392523364,
+              "pull": 0.01312861593235425,
+              "other_invasive": 0.014463729417000444
+            },
+            "invasive_other": {
+              "dont_pull": 0.035703197764669355,
+              "inspect": 0.009934802856255821,
+              "pull": 0.010245265445513815,
+              "other_invasive": 0.944116733933561
+            },
+            "native_background": {
+              "dont_pull": 0.981714033928178,
+              "inspect": 0.004406256884776382,
+              "pull": 0.003745318352059925,
+              "other_invasive": 0.01013439083498568
+            }
+          },
+          "nontarget_class_pull": {
+            "american_bittersweet": {
+              "n": 5,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "staghorn_sumac": {
+              "n": 372,
+              "pull": 8,
+              "rate": [
+                0.021505376344086023,
+                0.0079984126984127,
+                0.035637801803046515
+              ]
+            },
+            "smooth_sumac": {
+              "n": 692,
+              "pull": 6,
+              "rate": [
+                0.008670520231213872,
+                0.0027472527472527475,
+                0.016077745629828184
+              ]
+            },
+            "black_walnut": {
+              "n": 100,
+              "pull": 2,
+              "rate": [
+                0.02,
+                0.0,
+                0.04950495049504951
+              ]
+            },
+            "white_ash": {
+              "n": 821,
+              "pull": 1,
+              "rate": [
+                0.001218026796589525,
+                0.0,
+                0.007107201309328955
+              ]
+            },
+            "highbush_blueberry": {
+              "n": 674,
+              "pull": 18,
+              "rate": [
+                0.026706231454005934,
+                0.006039386818843015,
+                0.052826499907997704
+              ]
+            },
+            "virginia_creeper": {
+              "n": 295,
+              "pull": 2,
+              "rate": [
+                0.006779661016949152,
+                0.0,
+                0.017305575047789578
+              ]
+            },
+            "poison_ivy": {
+              "n": 531,
+              "pull": 16,
+              "rate": [
+                0.030131826741996232,
+                0.0023584905660377358,
+                0.06633503401360544
+              ]
+            },
+            "grape": {
+              "n": 176,
+              "pull": 2,
+              "rate": [
+                0.011363636363636364,
+                0.0,
+                0.029420518207282906
+              ]
+            },
+            "greenbrier": {
+              "n": 685,
+              "pull": 4,
+              "rate": [
+                0.00583941605839416,
+                0.00130881508618922,
+                0.012740382165605095
+              ]
+            },
+            "spongy_moth_egg_mass": {
+              "n": 143,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "red_maple": {
+              "n": 203,
+              "pull": 2,
+              "rate": [
+                0.009852216748768473,
+                0.0,
+                0.026885353095030512
+              ]
+            },
+            "sugar_maple": {
+              "n": 214,
+              "pull": 1,
+              "rate": [
+                0.004672897196261682,
+                0.0,
+                0.022478294177732373
+              ]
+            },
+            "northern_red_oak": {
+              "n": 449,
+              "pull": 1,
+              "rate": [
+                0.0022271714922048997,
+                0.0,
+                0.03508771929824561
+              ]
+            },
+            "white_oak": {
+              "n": 714,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "eastern_white_pine": {
+              "n": 230,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "black_cherry": {
+              "n": 304,
+              "pull": 1,
+              "rate": [
+                0.003289473684210526,
+                0.0,
+                0.01538659793814433
+              ]
+            },
+            "sassafras": {
+              "n": 250,
+              "pull": 3,
+              "rate": [
+                0.012,
+                0.0,
+                0.026785714285714284
+              ]
+            },
+            "witch_hazel": {
+              "n": 333,
+              "pull": 2,
+              "rate": [
+                0.006006006006006006,
+                0.0,
+                0.017299318259721457
+              ]
+            },
+            "gray_birch": {
+              "n": 322,
+              "pull": 2,
+              "rate": [
+                0.006211180124223602,
+                0.0,
+                0.01621665496665497
+              ]
+            },
+            "american_beech": {
+              "n": 125,
+              "pull": 1,
+              "rate": [
+                0.008,
+                0.0,
+                0.02479855371900826
+              ]
+            },
+            "eastern_hemlock": {
+              "n": 269,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "cinnamon_fern": {
+              "n": 297,
+              "pull": 1,
+              "rate": [
+                0.003367003367003367,
+                0.0,
+                0.011538461538461539
+              ]
+            },
+            "goldenrod": {
+              "n": 151,
+              "pull": 1,
+              "rate": [
+                0.006622516556291391,
+                0.0,
+                0.02158664372849546
+              ]
+            },
+            "silky_dogwood": {
+              "n": 165,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "arrowwood": {
+              "n": 234,
+              "pull": 2,
+              "rate": [
+                0.008547008547008548,
+                0.0,
+                0.02137096774193548
+              ]
+            },
+            "spicebush": {
+              "n": 279,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "gate": {
+        "n_blocks": 59,
+        "folds": [
+          {
+            "fold": 0,
+            "n_cal_nontarget": 3466,
+            "tau": 0.7540993994689416,
+            "n_test": 2129,
+            "p_pull_given_nontarget": 0.007462686567164179
+          },
+          {
+            "fold": 1,
+            "n_cal_nontarget": 2573,
+            "tau": 0.6132143262220779,
+            "n_test": 3789,
+            "p_pull_given_nontarget": 0.015262860373092142
+          },
+          {
+            "fold": 2,
+            "n_cal_nontarget": 3618,
+            "tau": 0.5940182256563276,
+            "n_test": 4520,
+            "p_pull_given_nontarget": 0.018529241459177764
+          },
+          {
+            "fold": 3,
+            "n_cal_nontarget": 3611,
+            "tau": 0.7893748705464532,
+            "n_test": 2694,
+            "p_pull_given_nontarget": 0.0017006802721088435
+          },
+          {
+            "fold": 4,
+            "n_cal_nontarget": 3687,
+            "tau": 0.7893748705464532,
+            "n_test": 3855,
+            "p_pull_given_nontarget": 0.0022213994816734544
+          }
+        ],
+        "p_pull_given_nontarget": [
+          0.008413594597586626,
+          0.0044928217858997655,
+          0.014408571661940933
+        ],
+        "p_pull_given_target": [
+          0.925206000422565,
+          0.9122839608747398,
+          0.9362688770933014
+        ],
+        "observed_fdr_among_pulls": 0.01693404634581105,
+        "nontarget_class_pull": {
+          "american_bittersweet": {
+            "n": 5,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "staghorn_sumac": {
+            "n": 372,
+            "rate": [
+              0.021505376344086023,
+              0.008261655587495514,
+              0.0366249052387982
+            ]
+          },
+          "smooth_sumac": {
+            "n": 692,
+            "rate": [
+              0.008670520231213872,
+              0.0027772988505747136,
+              0.01632229897358563
+            ]
+          },
+          "black_walnut": {
+            "n": 100,
+            "rate": [
+              0.02,
+              0.0,
+              0.049586776859504134
+            ]
+          },
+          "white_ash": {
+            "n": 821,
+            "rate": [
+              0.001218026796589525,
+              0.0,
+              0.00776736806316346
+            ]
+          },
+          "highbush_blueberry": {
+            "n": 674,
+            "rate": [
+              0.026706231454005934,
+              0.0062890613429697,
+              0.05241406426537714
+            ]
+          },
+          "virginia_creeper": {
+            "n": 295,
+            "rate": [
+              0.006779661016949152,
+              0.0,
+              0.017185103271144708
+            ]
+          },
+          "poison_ivy": {
+            "n": 531,
+            "rate": [
+              0.030131826741996232,
+              0.0022773901283956463,
+              0.06799988154465762
+            ]
+          },
+          "grape": {
+            "n": 176,
+            "rate": [
+              0.011363636363636364,
+              0.0,
+              0.030303030303030304
+            ]
+          },
+          "greenbrier": {
+            "n": 685,
+            "rate": [
+              0.00583941605839416,
+              0.00130881508618922,
+              0.01294709212232376
+            ]
+          },
+          "spongy_moth_egg_mass": {
+            "n": 143,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "red_maple": {
+            "n": 203,
+            "rate": [
+              0.009852216748768473,
+              0.0,
+              0.027973661852166515
+            ]
+          },
+          "sugar_maple": {
+            "n": 214,
+            "rate": [
+              0.004672897196261682,
+              0.0,
+              0.022733803552769036
+            ]
+          },
+          "northern_red_oak": {
+            "n": 449,
+            "rate": [
+              0.0022271714922048997,
+              0.0,
+              0.03508771929824561
+            ]
+          },
+          "white_oak": {
+            "n": 714,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "eastern_white_pine": {
+            "n": 230,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "black_cherry": {
+            "n": 304,
+            "rate": [
+              0.003289473684210526,
+              0.0,
+              0.015151515151515152
+            ]
+          },
+          "sassafras": {
+            "n": 250,
+            "rate": [
+              0.012,
+              0.0,
+              0.027973661852166515
+            ]
+          },
+          "witch_hazel": {
+            "n": 333,
+            "rate": [
+              0.006006006006006006,
+              0.0,
+              0.017395118230358483
+            ]
+          },
+          "gray_birch": {
+            "n": 322,
+            "rate": [
+              0.006211180124223602,
+              0.0,
+              0.0162879755593877
+            ]
+          },
+          "american_beech": {
+            "n": 125,
+            "rate": [
+              0.008,
+              0.0,
+              0.024
+            ]
+          },
+          "eastern_hemlock": {
+            "n": 269,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "cinnamon_fern": {
+            "n": 297,
+            "rate": [
+              0.003367003367003367,
+              0.0,
+              0.011527654622035022
+            ]
+          },
+          "goldenrod": {
+            "n": 151,
+            "rate": [
+              0.006622516556291391,
+              0.0,
+              0.02210251688152239
+            ]
+          },
+          "silky_dogwood": {
+            "n": 165,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "arrowwood": {
+            "n": 234,
+            "rate": [
+              0.008547008547008548,
+              0.0,
+              0.021647374364765656
+            ]
+          },
+          "spicebush": {
+            "n": 279,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "decisions": {
+          "by_true_group": {
+            "target": {
+              "n": 4733,
+              "dont_pull": [
+                0.03126980773293894,
+                0.02452081497415168,
+                0.03864962118268231
+              ],
+              "inspect": [
+                0.0329600676103951,
+                0.02681684143663064,
+                0.03963357587763141
+              ],
+              "pull": [
+                0.925206000422565,
+                0.9122839608747398,
+                0.9362688770933014
+              ],
+              "other_invasive": [
+                0.010564124234100993,
+                0.0076492034083955876,
+                0.013561975702802313
+              ]
+            },
+            "nontarget": {
+              "n": 9033,
+              "dont_pull": [
+                0.9724344071736964,
+                0.9578910303928836,
+                0.9823452909005318
+              ],
+              "inspect": [
+                0.006863721908557511,
+                0.0038230576083702677,
+                0.01200858771951912
+              ],
+              "pull": [
+                0.008413594597586626,
+                0.0044928217858997655,
+                0.014408571661940933
+              ],
+              "other_invasive": [
+                0.012288276320159415,
+                0.008402499496680853,
+                0.017588042283442937
+              ]
+            },
+            "invasive_other": {
+              "n": 3221,
+              "dont_pull": [
+                0.035703197764669355,
+                0.02650057606498795,
+                0.04687354648427311
+              ],
+              "inspect": [
+                0.009934802856255821,
+                0.00625442976094424,
+                0.014085155102393498
+              ],
+              "pull": [
+                0.010245265445513815,
+                0.006869758108436461,
+                0.013973949002789761
+              ],
+              "other_invasive": [
+                0.944116733933561,
+                0.9306637350624591,
+                0.9558084683958858
+              ]
+            }
+          },
+          "p_pull_given_nontarget": [
+            0.008413594597586626,
+            0.0044928217858997655,
+            0.014408571661940933
+          ],
+          "p_pull_given_target": [
+            0.925206000422565,
+            0.9122839608747398,
+            0.9362688770933014
+          ],
+          "p_dont_pull_given_target": [
+            0.03126980773293894,
+            0.02452081497415168,
+            0.03864962118268231
+          ],
+          "inspect_rate": [
+            0.014717136633896509,
+            0.011183950628317249,
+            0.018652530458091277
+          ],
+          "observed_fdr_among_pulls": 0.01693404634581105,
+          "n_pull": 4488,
+          "n_nontarget": 9033,
+          "n_target": 4733,
+          "by_group": {
+            "target": {
+              "dont_pull": 0.03126980773293894,
+              "inspect": 0.0329600676103951,
+              "pull": 0.925206000422565,
+              "other_invasive": 0.010564124234100993
+            },
+            "lookalike": {
+              "dont_pull": 0.9630618602581219,
+              "inspect": 0.009345794392523364,
+              "pull": 0.01312861593235425,
+              "other_invasive": 0.014463729417000444
+            },
+            "invasive_other": {
+              "dont_pull": 0.035703197764669355,
+              "inspect": 0.009934802856255821,
+              "pull": 0.010245265445513815,
+              "other_invasive": 0.944116733933561
+            },
+            "native_background": {
+              "dont_pull": 0.981714033928178,
+              "inspect": 0.004406256884776382,
+              "pull": 0.003745318352059925,
+              "other_invasive": 0.01013439083498568
+            }
+          },
+          "nontarget_class_pull": {
+            "american_bittersweet": {
+              "n": 5,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "staghorn_sumac": {
+              "n": 372,
+              "pull": 8,
+              "rate": [
+                0.021505376344086023,
+                0.0079984126984127,
+                0.035637801803046515
+              ]
+            },
+            "smooth_sumac": {
+              "n": 692,
+              "pull": 6,
+              "rate": [
+                0.008670520231213872,
+                0.0027472527472527475,
+                0.016077745629828184
+              ]
+            },
+            "black_walnut": {
+              "n": 100,
+              "pull": 2,
+              "rate": [
+                0.02,
+                0.0,
+                0.04950495049504951
+              ]
+            },
+            "white_ash": {
+              "n": 821,
+              "pull": 1,
+              "rate": [
+                0.001218026796589525,
+                0.0,
+                0.007107201309328955
+              ]
+            },
+            "highbush_blueberry": {
+              "n": 674,
+              "pull": 18,
+              "rate": [
+                0.026706231454005934,
+                0.006039386818843015,
+                0.052826499907997704
+              ]
+            },
+            "virginia_creeper": {
+              "n": 295,
+              "pull": 2,
+              "rate": [
+                0.006779661016949152,
+                0.0,
+                0.017305575047789578
+              ]
+            },
+            "poison_ivy": {
+              "n": 531,
+              "pull": 16,
+              "rate": [
+                0.030131826741996232,
+                0.0023584905660377358,
+                0.06633503401360544
+              ]
+            },
+            "grape": {
+              "n": 176,
+              "pull": 2,
+              "rate": [
+                0.011363636363636364,
+                0.0,
+                0.029420518207282906
+              ]
+            },
+            "greenbrier": {
+              "n": 685,
+              "pull": 4,
+              "rate": [
+                0.00583941605839416,
+                0.00130881508618922,
+                0.012740382165605095
+              ]
+            },
+            "spongy_moth_egg_mass": {
+              "n": 143,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "red_maple": {
+              "n": 203,
+              "pull": 2,
+              "rate": [
+                0.009852216748768473,
+                0.0,
+                0.026885353095030512
+              ]
+            },
+            "sugar_maple": {
+              "n": 214,
+              "pull": 1,
+              "rate": [
+                0.004672897196261682,
+                0.0,
+                0.022478294177732373
+              ]
+            },
+            "northern_red_oak": {
+              "n": 449,
+              "pull": 1,
+              "rate": [
+                0.0022271714922048997,
+                0.0,
+                0.03508771929824561
+              ]
+            },
+            "white_oak": {
+              "n": 714,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "eastern_white_pine": {
+              "n": 230,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "black_cherry": {
+              "n": 304,
+              "pull": 1,
+              "rate": [
+                0.003289473684210526,
+                0.0,
+                0.01538659793814433
+              ]
+            },
+            "sassafras": {
+              "n": 250,
+              "pull": 3,
+              "rate": [
+                0.012,
+                0.0,
+                0.026785714285714284
+              ]
+            },
+            "witch_hazel": {
+              "n": 333,
+              "pull": 2,
+              "rate": [
+                0.006006006006006006,
+                0.0,
+                0.017299318259721457
+              ]
+            },
+            "gray_birch": {
+              "n": 322,
+              "pull": 2,
+              "rate": [
+                0.006211180124223602,
+                0.0,
+                0.01621665496665497
+              ]
+            },
+            "american_beech": {
+              "n": 125,
+              "pull": 1,
+              "rate": [
+                0.008,
+                0.0,
+                0.02479855371900826
+              ]
+            },
+            "eastern_hemlock": {
+              "n": 269,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "cinnamon_fern": {
+              "n": 297,
+              "pull": 1,
+              "rate": [
+                0.003367003367003367,
+                0.0,
+                0.011538461538461539
+              ]
+            },
+            "goldenrod": {
+              "n": 151,
+              "pull": 1,
+              "rate": [
+                0.006622516556291391,
+                0.0,
+                0.02158664372849546
+              ]
+            },
+            "silky_dogwood": {
+              "n": 165,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "arrowwood": {
+              "n": 234,
+              "pull": 2,
+              "rate": [
+                0.008547008547008548,
+                0.0,
+                0.02137096774193548
+              ]
+            },
+            "spicebush": {
+              "n": 279,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "conditional_on_passing_gate": {
+        "p_pull_given_nontarget": 0.008499217177365242,
+        "p_pull_given_target": 0.9346851654215582
+      }
+    },
+    "student_convnext_coreml": {
+      "no_gate": {
+        "n_blocks": 59,
+        "folds": [
+          {
+            "fold": 0,
+            "n_cal_nontarget": 3466,
+            "tau": 0.8863446303730598,
+            "n_test": 2129,
+            "p_pull_given_nontarget": 0.005597014925373134
+          },
+          {
+            "fold": 1,
+            "n_cal_nontarget": 2573,
+            "tau": 0.7940587084340223,
+            "n_test": 3789,
+            "p_pull_given_nontarget": 0.011871113623516111
+          },
+          {
+            "fold": 2,
+            "n_cal_nontarget": 3618,
+            "tau": 0.722920638123469,
+            "n_test": 4520,
+            "p_pull_given_nontarget": 0.016213086276780544
+          },
+          {
+            "fold": 3,
+            "n_cal_nontarget": 3611,
+            "tau": 0.8570385136408731,
+            "n_test": 2694,
+            "p_pull_given_nontarget": 0.003401360544217687
+          },
+          {
+            "fold": 4,
+            "n_cal_nontarget": 3687,
+            "tau": 0.8522061358944484,
+            "n_test": 3855,
+            "p_pull_given_nontarget": 0.00259163272861903
+          }
+        ],
+        "p_pull_given_nontarget": [
+          0.007527953060998561,
+          0.004619586655541466,
+          0.011679508548559182
+        ],
+        "p_pull_given_target": [
+          0.8575956053243187,
+          0.8383875356958218,
+          0.8766811868012183
+        ],
+        "observed_fdr_among_pulls": 0.016417189763399325,
+        "nontarget_class_pull": {
+          "american_bittersweet": {
+            "n": 5,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "staghorn_sumac": {
+            "n": 372,
+            "rate": [
+              0.021505376344086023,
+              0.007874015748031496,
+              0.038254161251100566
+            ]
+          },
+          "smooth_sumac": {
+            "n": 692,
+            "rate": [
+              0.011560693641618497,
+              0.004315318726526605,
+              0.02076766326922985
+            ]
+          },
+          "black_walnut": {
+            "n": 100,
+            "rate": [
+              0.01,
+              0.0,
+              0.03334269662921343
+            ]
+          },
+          "white_ash": {
+            "n": 821,
+            "rate": [
+              0.001218026796589525,
+              0.0,
+              0.00776736806316346
+            ]
+          },
+          "highbush_blueberry": {
+            "n": 674,
+            "rate": [
+              0.028189910979228485,
+              0.012116392553768307,
+              0.044556967537078454
+            ]
+          },
+          "virginia_creeper": {
+            "n": 295,
+            "rate": [
+              0.010169491525423728,
+              0.0,
+              0.0229527070750647
+            ]
+          },
+          "poison_ivy": {
+            "n": 531,
+            "rate": [
+              0.02071563088512241,
+              0.001949317738791423,
+              0.045454545454545456
+            ]
+          },
+          "grape": {
+            "n": 176,
+            "rate": [
+              0.005681818181818182,
+              0.0,
+              0.0195145863223338
+            ]
+          },
+          "greenbrier": {
+            "n": 685,
+            "rate": [
+              0.00145985401459854,
+              0.0,
+              0.0049586776859504135
+            ]
+          },
+          "spongy_moth_egg_mass": {
+            "n": 143,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "red_maple": {
+            "n": 203,
+            "rate": [
+              0.009852216748768473,
+              0.0,
+              0.02631578947368421
+            ]
+          },
+          "sugar_maple": {
+            "n": 214,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "northern_red_oak": {
+            "n": 449,
+            "rate": [
+              0.0022271714922048997,
+              0.0,
+              0.036380471380471284
+            ]
+          },
+          "white_oak": {
+            "n": 714,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "eastern_white_pine": {
+            "n": 230,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "black_cherry": {
+            "n": 304,
+            "rate": [
+              0.003289473684210526,
+              0.0,
+              0.014388489208633094
+            ]
+          },
+          "sassafras": {
+            "n": 250,
+            "rate": [
+              0.008,
+              0.0,
+              0.020619621709124982
+            ]
+          },
+          "witch_hazel": {
+            "n": 333,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "gray_birch": {
+            "n": 322,
+            "rate": [
+              0.009316770186335404,
+              0.0,
+              0.021473217230688037
+            ]
+          },
+          "american_beech": {
+            "n": 125,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "eastern_hemlock": {
+            "n": 269,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "cinnamon_fern": {
+            "n": 297,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "goldenrod": {
+            "n": 151,
+            "rate": [
+              0.013245033112582781,
+              0.0,
+              0.03496810207336522
+            ]
+          },
+          "silky_dogwood": {
+            "n": 165,
+            "rate": [
+              0.006060606060606061,
+              0.0,
+              0.017937891034075344
+            ]
+          },
+          "arrowwood": {
+            "n": 234,
+            "rate": [
+              0.004273504273504274,
+              0.0,
+              0.014220982180774245
+            ]
+          },
+          "spicebush": {
+            "n": 279,
+            "rate": [
+              0.007168458781362007,
+              0.0,
+              0.03334269662921343
+            ]
+          }
+        },
+        "decisions": {
+          "by_true_group": {
+            "target": {
+              "n": 4733,
+              "dont_pull": [
+                0.05577857595605324,
+                0.047068299799304956,
+                0.0649332813306984
+              ],
+              "inspect": [
+                0.06718783012888231,
+                0.05617173929585553,
+                0.07797738793017507
+              ],
+              "pull": [
+                0.8575956053243187,
+                0.8383875356958218,
+                0.8766811868012183
+              ],
+              "other_invasive": [
+                0.019437988590745827,
+                0.015244117574560023,
+                0.02427902558291718
+              ]
+            },
+            "nontarget": {
+              "n": 9033,
+              "dont_pull": [
+                0.9672312631462415,
+                0.9533326848249027,
+                0.9775427917918076
+              ],
+              "inspect": [
+                0.009299236134174693,
+                0.006162943396469929,
+                0.0136600628679146
+              ],
+              "pull": [
+                0.007527953060998561,
+                0.004619586655541466,
+                0.011679508548559182
+              ],
+              "other_invasive": [
+                0.015941547658585187,
+                0.010824701867938095,
+                0.02256841773225608
+              ]
+            },
+            "invasive_other": {
+              "n": 3221,
+              "dont_pull": [
+                0.05060540204905309,
+                0.041010399314601056,
+                0.060252492531309834
+              ],
+              "inspect": [
+                0.012418503570319777,
+                0.008002536887429102,
+                0.01734457322909929
+              ],
+              "pull": [
+                0.0046569388388699165,
+                0.002288928508500796,
+                0.007143079246624022
+              ],
+              "other_invasive": [
+                0.9323191555417573,
+                0.9195674295540567,
+                0.9444793385840792
+              ]
+            }
+          },
+          "p_pull_given_nontarget": [
+            0.007527953060998561,
+            0.004619586655541466,
+            0.011679508548559182
+          ],
+          "p_pull_given_target": [
+            0.8575956053243187,
+            0.8383875356958218,
+            0.8766811868012183
+          ],
+          "p_dont_pull_given_target": [
+            0.05577857595605324,
+            0.047068299799304956,
+            0.0649332813306984
+          ],
+          "inspect_rate": [
+            0.02601989756872903,
+            0.019685623998134276,
+            0.03296869003224972
+          ],
+          "observed_fdr_among_pulls": 0.016417189763399325,
+          "n_pull": 4142,
+          "n_nontarget": 9033,
+          "n_target": 4733,
+          "by_group": {
+            "target": {
+              "dont_pull": 0.05577857595605324,
+              "inspect": 0.06718783012888231,
+              "pull": 0.8575956053243187,
+              "other_invasive": 0.019437988590745827
+            },
+            "lookalike": {
+              "dont_pull": 0.9561637739207832,
+              "inspect": 0.011348464619492658,
+              "pull": 0.011793502447708056,
+              "other_invasive": 0.02069425901201602
+            },
+            "invasive_other": {
+              "dont_pull": 0.05060540204905309,
+              "inspect": 0.012418503570319777,
+              "pull": 0.0046569388388699165,
+              "other_invasive": 0.9323191555417573
+            },
+            "native_background": {
+              "dont_pull": 0.9781890284203569,
+              "inspect": 0.007270323859881031,
+              "pull": 0.003304692663582287,
+              "other_invasive": 0.011235955056179775
+            }
+          },
+          "nontarget_class_pull": {
+            "american_bittersweet": {
+              "n": 5,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "staghorn_sumac": {
+              "n": 372,
+              "pull": 8,
+              "rate": [
+                0.021505376344086023,
+                0.0077509415914389914,
+                0.03804658977763027
+              ]
+            },
+            "smooth_sumac": {
+              "n": 692,
+              "pull": 8,
+              "rate": [
+                0.011560693641618497,
+                0.003994276420122419,
+                0.020767714790869973
+              ]
+            },
+            "black_walnut": {
+              "n": 100,
+              "pull": 1,
+              "rate": [
+                0.01,
+                0.0,
+                0.03334269662921347
+              ]
+            },
+            "white_ash": {
+              "n": 821,
+              "pull": 1,
+              "rate": [
+                0.001218026796589525,
+                0.0,
+                0.007107201309328955
+              ]
+            },
+            "highbush_blueberry": {
+              "n": 674,
+              "pull": 19,
+              "rate": [
+                0.028189910979228485,
+                0.011486226160662692,
+                0.044700418994413404
+              ]
+            },
+            "virginia_creeper": {
+              "n": 295,
+              "pull": 3,
+              "rate": [
+                0.010169491525423728,
+                0.0,
+                0.02281711649940784
+              ]
+            },
+            "poison_ivy": {
+              "n": 531,
+              "pull": 11,
+              "rate": [
+                0.02071563088512241,
+                0.00199203187250996,
+                0.044189167075765014
+              ]
+            },
+            "grape": {
+              "n": 176,
+              "pull": 1,
+              "rate": [
+                0.005681818181818182,
+                0.0,
+                0.01876512096774192
+              ]
+            },
+            "greenbrier": {
+              "n": 685,
+              "pull": 1,
+              "rate": [
+                0.00145985401459854,
+                0.0,
+                0.004926310928182525
+              ]
+            },
+            "spongy_moth_egg_mass": {
+              "n": 143,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "red_maple": {
+              "n": 203,
+              "pull": 2,
+              "rate": [
+                0.009852216748768473,
+                0.0,
+                0.0259084180068636
+              ]
+            },
+            "sugar_maple": {
+              "n": 214,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "northern_red_oak": {
+              "n": 449,
+              "pull": 1,
+              "rate": [
+                0.0022271714922048997,
+                0.0,
+                0.03333333333333333
+              ]
+            },
+            "white_oak": {
+              "n": 714,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "eastern_white_pine": {
+              "n": 230,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "black_cherry": {
+              "n": 304,
+              "pull": 1,
+              "rate": [
+                0.003289473684210526,
+                0.0,
+                0.013798743151788586
+              ]
+            },
+            "sassafras": {
+              "n": 250,
+              "pull": 2,
+              "rate": [
+                0.008,
+                0.0,
+                0.02061962170912499
+              ]
+            },
+            "witch_hazel": {
+              "n": 333,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "gray_birch": {
+              "n": 322,
+              "pull": 3,
+              "rate": [
+                0.009316770186335404,
+                0.0,
+                0.02063500767712216
+              ]
+            },
+            "american_beech": {
+              "n": 125,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "eastern_hemlock": {
+              "n": 269,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "cinnamon_fern": {
+              "n": 297,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "goldenrod": {
+              "n": 151,
+              "pull": 2,
+              "rate": [
+                0.013245033112582781,
+                0.0,
+                0.03509080800593031
+              ]
+            },
+            "silky_dogwood": {
+              "n": 165,
+              "pull": 1,
+              "rate": [
+                0.006060606060606061,
+                0.0,
+                0.017937891034075348
+              ]
+            },
+            "arrowwood": {
+              "n": 234,
+              "pull": 1,
+              "rate": [
+                0.004273504273504274,
+                0.0,
+                0.013826484895033282
+              ]
+            },
+            "spicebush": {
+              "n": 279,
+              "pull": 2,
+              "rate": [
+                0.007168458781362007,
+                0.0,
+                0.03391291642314435
+              ]
+            }
+          }
+        }
+      },
+      "gate": {
+        "n_blocks": 59,
+        "folds": [
+          {
+            "fold": 0,
+            "n_cal_nontarget": 3466,
+            "tau": 0.8863446303730598,
+            "n_test": 2129,
+            "p_pull_given_nontarget": 0.005597014925373134
+          },
+          {
+            "fold": 1,
+            "n_cal_nontarget": 2573,
+            "tau": 0.7940587084340223,
+            "n_test": 3789,
+            "p_pull_given_nontarget": 0.011871113623516111
+          },
+          {
+            "fold": 2,
+            "n_cal_nontarget": 3618,
+            "tau": 0.722920638123469,
+            "n_test": 4520,
+            "p_pull_given_nontarget": 0.016213086276780544
+          },
+          {
+            "fold": 3,
+            "n_cal_nontarget": 3611,
+            "tau": 0.8570385136408731,
+            "n_test": 2694,
+            "p_pull_given_nontarget": 0.002834467120181406
+          },
+          {
+            "fold": 4,
+            "n_cal_nontarget": 3687,
+            "tau": 0.8522061358944484,
+            "n_test": 3855,
+            "p_pull_given_nontarget": 0.00259163272861903
+          }
+        ],
+        "p_pull_given_nontarget": [
+          0.007417247868925053,
+          0.004493445504389119,
+          0.011564099844229195
+        ],
+        "p_pull_given_target": [
+          0.8491443059370378,
+          0.8300322005580189,
+          0.8678877543493609
+        ],
+        "observed_fdr_among_pulls": 0.016341463414634147,
+        "nontarget_class_pull": {
+          "american_bittersweet": {
+            "n": 5,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "staghorn_sumac": {
+            "n": 372,
+            "rate": [
+              0.021505376344086023,
+              0.007874015748031496,
+              0.038254161251100566
+            ]
+          },
+          "smooth_sumac": {
+            "n": 692,
+            "rate": [
+              0.011560693641618497,
+              0.004315318726526605,
+              0.02076766326922985
+            ]
+          },
+          "black_walnut": {
+            "n": 100,
+            "rate": [
+              0.01,
+              0.0,
+              0.03334269662921343
+            ]
+          },
+          "white_ash": {
+            "n": 821,
+            "rate": [
+              0.001218026796589525,
+              0.0,
+              0.00776736806316346
+            ]
+          },
+          "highbush_blueberry": {
+            "n": 674,
+            "rate": [
+              0.026706231454005934,
+              0.01083431530034295,
+              0.043720025287757217
+            ]
+          },
+          "virginia_creeper": {
+            "n": 295,
+            "rate": [
+              0.010169491525423728,
+              0.0,
+              0.0229527070750647
+            ]
+          },
+          "poison_ivy": {
+            "n": 531,
+            "rate": [
+              0.02071563088512241,
+              0.001949317738791423,
+              0.045454545454545456
+            ]
+          },
+          "grape": {
+            "n": 176,
+            "rate": [
+              0.005681818181818182,
+              0.0,
+              0.0195145863223338
+            ]
+          },
+          "greenbrier": {
+            "n": 685,
+            "rate": [
+              0.00145985401459854,
+              0.0,
+              0.0049586776859504135
+            ]
+          },
+          "spongy_moth_egg_mass": {
+            "n": 143,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "red_maple": {
+            "n": 203,
+            "rate": [
+              0.009852216748768473,
+              0.0,
+              0.02631578947368421
+            ]
+          },
+          "sugar_maple": {
+            "n": 214,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "northern_red_oak": {
+            "n": 449,
+            "rate": [
+              0.0022271714922048997,
+              0.0,
+              0.036380471380471284
+            ]
+          },
+          "white_oak": {
+            "n": 714,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "eastern_white_pine": {
+            "n": 230,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "black_cherry": {
+            "n": 304,
+            "rate": [
+              0.003289473684210526,
+              0.0,
+              0.014388489208633094
+            ]
+          },
+          "sassafras": {
+            "n": 250,
+            "rate": [
+              0.008,
+              0.0,
+              0.020619621709124982
+            ]
+          },
+          "witch_hazel": {
+            "n": 333,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "gray_birch": {
+            "n": 322,
+            "rate": [
+              0.009316770186335404,
+              0.0,
+              0.021473217230688037
+            ]
+          },
+          "american_beech": {
+            "n": 125,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "eastern_hemlock": {
+            "n": 269,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "cinnamon_fern": {
+            "n": 297,
+            "rate": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "goldenrod": {
+            "n": 151,
+            "rate": [
+              0.013245033112582781,
+              0.0,
+              0.03496810207336522
+            ]
+          },
+          "silky_dogwood": {
+            "n": 165,
+            "rate": [
+              0.006060606060606061,
+              0.0,
+              0.017937891034075344
+            ]
+          },
+          "arrowwood": {
+            "n": 234,
+            "rate": [
+              0.004273504273504274,
+              0.0,
+              0.014220982180774245
+            ]
+          },
+          "spicebush": {
+            "n": 279,
+            "rate": [
+              0.007168458781362007,
+              0.0,
+              0.03334269662921343
+            ]
+          }
+        },
+        "decisions": {
+          "by_true_group": {
+            "target": {
+              "n": 4733,
+              "dont_pull": [
+                0.05577857595605324,
+                0.047068299799304956,
+                0.0649332813306984
+              ],
+              "inspect": [
+                0.07563912951616311,
+                0.06441215871929092,
+                0.08611698665452998
+              ],
+              "pull": [
+                0.8491443059370378,
+                0.8300322005580189,
+                0.8678877543493609
+              ],
+              "other_invasive": [
+                0.019437988590745827,
+                0.015244117574560023,
+                0.02427902558291718
+              ]
+            },
+            "nontarget": {
+              "n": 9033,
+              "dont_pull": [
+                0.9672312631462415,
+                0.9533326848249027,
+                0.9775427917918076
+              ],
+              "inspect": [
+                0.009409941326248202,
+                0.006224310286673304,
+                0.013797758700509566
+              ],
+              "pull": [
+                0.007417247868925053,
+                0.004493445504389119,
+                0.011564099844229195
+              ],
+              "other_invasive": [
+                0.015941547658585187,
+                0.010824701867938095,
+                0.02256841773225608
+              ]
+            },
+            "invasive_other": {
+              "n": 3221,
+              "dont_pull": [
+                0.05060540204905309,
+                0.041010399314601056,
+                0.060252492531309834
+              ],
+              "inspect": [
+                0.01272896615957777,
+                0.00837356132159417,
+                0.01751926110136083
+              ],
+              "pull": [
+                0.004346476249611922,
+                0.0020113933032050078,
+                0.006722241609519264
+              ],
+              "other_invasive": [
+                0.9323191555417573,
+                0.9195674295540567,
+                0.9444793385840792
+              ]
+            }
+          },
+          "p_pull_given_nontarget": [
+            0.007417247868925053,
+            0.004493445504389119,
+            0.011564099844229195
+          ],
+          "p_pull_given_target": [
+            0.8491443059370378,
+            0.8300322005580189,
+            0.8678877543493609
+          ],
+          "p_dont_pull_given_target": [
+            0.05577857595605324,
+            0.047068299799304956,
+            0.0649332813306984
+          ],
+          "inspect_rate": [
+            0.02849237652322364,
+            0.021878749933736112,
+            0.03553910303337839
+          ],
+          "observed_fdr_among_pulls": 0.016341463414634147,
+          "n_pull": 4100,
+          "n_nontarget": 9033,
+          "n_target": 4733,
+          "by_group": {
+            "target": {
+              "dont_pull": 0.05577857595605324,
+              "inspect": 0.07563912951616311,
+              "pull": 0.8491443059370378,
+              "other_invasive": 0.019437988590745827
+            },
+            "lookalike": {
+              "dont_pull": 0.9561637739207832,
+              "inspect": 0.011570983533600357,
+              "pull": 0.011570983533600357,
+              "other_invasive": 0.02069425901201602
+            },
+            "invasive_other": {
+              "dont_pull": 0.05060540204905309,
+              "inspect": 0.01272896615957777,
+              "pull": 0.004346476249611922,
+              "other_invasive": 0.9323191555417573
+            },
+            "native_background": {
+              "dont_pull": 0.9781890284203569,
+              "inspect": 0.007270323859881031,
+              "pull": 0.003304692663582287,
+              "other_invasive": 0.011235955056179775
+            }
+          },
+          "nontarget_class_pull": {
+            "american_bittersweet": {
+              "n": 5,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "staghorn_sumac": {
+              "n": 372,
+              "pull": 8,
+              "rate": [
+                0.021505376344086023,
+                0.0077509415914389914,
+                0.03804658977763027
+              ]
+            },
+            "smooth_sumac": {
+              "n": 692,
+              "pull": 8,
+              "rate": [
+                0.011560693641618497,
+                0.003994276420122419,
+                0.020767714790869973
+              ]
+            },
+            "black_walnut": {
+              "n": 100,
+              "pull": 1,
+              "rate": [
+                0.01,
+                0.0,
+                0.03334269662921347
+              ]
+            },
+            "white_ash": {
+              "n": 821,
+              "pull": 1,
+              "rate": [
+                0.001218026796589525,
+                0.0,
+                0.007107201309328955
+              ]
+            },
+            "highbush_blueberry": {
+              "n": 674,
+              "pull": 18,
+              "rate": [
+                0.026706231454005934,
+                0.010066873023219933,
+                0.04342847733587791
+              ]
+            },
+            "virginia_creeper": {
+              "n": 295,
+              "pull": 3,
+              "rate": [
+                0.010169491525423728,
+                0.0,
+                0.02281711649940784
+              ]
+            },
+            "poison_ivy": {
+              "n": 531,
+              "pull": 11,
+              "rate": [
+                0.02071563088512241,
+                0.00199203187250996,
+                0.044189167075765014
+              ]
+            },
+            "grape": {
+              "n": 176,
+              "pull": 1,
+              "rate": [
+                0.005681818181818182,
+                0.0,
+                0.01876512096774192
+              ]
+            },
+            "greenbrier": {
+              "n": 685,
+              "pull": 1,
+              "rate": [
+                0.00145985401459854,
+                0.0,
+                0.004926310928182525
+              ]
+            },
+            "spongy_moth_egg_mass": {
+              "n": 143,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "red_maple": {
+              "n": 203,
+              "pull": 2,
+              "rate": [
+                0.009852216748768473,
+                0.0,
+                0.0259084180068636
+              ]
+            },
+            "sugar_maple": {
+              "n": 214,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "northern_red_oak": {
+              "n": 449,
+              "pull": 1,
+              "rate": [
+                0.0022271714922048997,
+                0.0,
+                0.03333333333333333
+              ]
+            },
+            "white_oak": {
+              "n": 714,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "eastern_white_pine": {
+              "n": 230,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "black_cherry": {
+              "n": 304,
+              "pull": 1,
+              "rate": [
+                0.003289473684210526,
+                0.0,
+                0.013798743151788586
+              ]
+            },
+            "sassafras": {
+              "n": 250,
+              "pull": 2,
+              "rate": [
+                0.008,
+                0.0,
+                0.02061962170912499
+              ]
+            },
+            "witch_hazel": {
+              "n": 333,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "gray_birch": {
+              "n": 322,
+              "pull": 3,
+              "rate": [
+                0.009316770186335404,
+                0.0,
+                0.02063500767712216
+              ]
+            },
+            "american_beech": {
+              "n": 125,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "eastern_hemlock": {
+              "n": 269,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "cinnamon_fern": {
+              "n": 297,
+              "pull": 0,
+              "rate": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "goldenrod": {
+              "n": 151,
+              "pull": 2,
+              "rate": [
+                0.013245033112582781,
+                0.0,
+                0.03509080800593031
+              ]
+            },
+            "silky_dogwood": {
+              "n": 165,
+              "pull": 1,
+              "rate": [
+                0.006060606060606061,
+                0.0,
+                0.017937891034075348
+              ]
+            },
+            "arrowwood": {
+              "n": 234,
+              "pull": 1,
+              "rate": [
+                0.004273504273504274,
+                0.0,
+                0.013826484895033282
+              ]
+            },
+            "spicebush": {
+              "n": 279,
+              "pull": 2,
+              "rate": [
+                0.007168458781362007,
+                0.0,
+                0.03391291642314435
+              ]
+            }
+          }
+        }
+      },
+      "conditional_on_passing_gate": {
+        "p_pull_given_nontarget": 0.0074927309326772535,
+        "p_pull_given_target": 0.8578441835645678
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "name": "sharp",
+      "source": "sharp_source.png",
+      "source_size": [
+        683,
+        512
+      ],
+      "crop256": "sharp_crop256.png",
+      "expected_sharpness_crop256": 0.03789264746799702,
+      "expected_sharpness_source": 0.03788289653303791,
+      "passes_sharpness_gate": true,
+      "inat_photo_id": 218553347,
+      "license": "cc0",
+      "taxon": "Vaccinium corymbosum"
+    },
+    {
+      "name": "near_threshold",
+      "source": "near_threshold_source.png",
+      "source_size": [
+        512,
+        910
+      ],
+      "crop256": "near_threshold_crop256.png",
+      "expected_sharpness_crop256": 0.003261671015838541,
+      "expected_sharpness_source": 0.0032501062066219765,
+      "passes_sharpness_gate": true,
+      "inat_photo_id": 95934744,
+      "license": "cc0",
+      "taxon": "Vincetoxicum nigrum"
+    },
+    {
+      "name": "blurred",
+      "source": "blurred_source.png",
+      "source_size": [
+        683,
+        512
+      ],
+      "crop256": "blurred_crop256.png",
+      "expected_sharpness_crop256": 0.0009998814908877632,
+      "expected_sharpness_source": 0.0009876310757293866,
+      "passes_sharpness_gate": false,
+      "inat_photo_id": 479683150,
+      "license": "cc0",
+      "taxon": "Euonymus alatus"
+    }
+  ],
+  "preregistration_history": [
+    {
+      "defined_at_utc": "2026-10-16T04:43:22.043980+00:00",
+      "blind_labels_present": false,
+      "blind_labels_path": "data/external/field_photos/session-1/blind_labels.csv",
+      "note": "rules and threshold fixed from MA iNaturalist photos and label-free field diagnostics; no field label was read",
+      "sha256_of_rule": "95e41c3067a1555bc0ba9e6b974bb6205ee97ce695ad9e017afd8e3d002bee5c",
+      "min_sharpness": 0.0021073966918693193,
+      "resize": "scale so the shorter side is 256 px and the longer side is round(L * 256 / S); bicubic (a = -0.5) with antialiasing (the kernel widens by the downscale factor), i.e. Pillow Image.resize((w, h), Image.Resampling.BICUBIC); no resize if the shorter side is already 256"
+    }
+  ]
+}

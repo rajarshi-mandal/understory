@@ -1,0 +1,53 @@
+{
+  "default_area_m2": 25.0,
+  "offtrail_speed_mps": 0.5,
+  "carry_speed_mps": 0.8,
+  "offtrail_carry_speed_mps": 0.3,
+  "m2_per_worker": 5.0,
+  "min_effort_person_min": 5,
+  "species": {
+    "oriental_bittersweet": {
+      "required_skill": "hand_pull",
+      "setup_min": 10,
+      "min_per_m2": 3.0,
+      "max_workers": 5,
+      "haul": {"m2_per_load": 5.0, "dumpster_min_per_load": 1.5},
+      "mature": {"height_m_at_least": 2.0, "or_fruiting": true, "required_skill": "cut", "min_per_m2": 4.0}
+    },
+    "burning_bush": {
+      "required_skill": "hand_pull",
+      "setup_min": 5,
+      "min_per_m2": 1.0,
+      "max_workers": 3
+    },
+    "knotweed": {
+      "required_skill": "herbicide_licensed",
+      "setup_min": 15,
+      "min_per_m2": 0.5,
+      "max_workers": 2
+    },
+    "tree_of_heaven": {
+      "required_skill": "herbicide_licensed",
+      "setup_min": 10,
+      "min_per_m2": 0.6,
+      "max_workers": 2,
+      "seedling": {"height_m_below": 1.0, "required_skill": "hand_pull", "min_per_m2": 0.4}
+    },
+    "slf_egg_mass": {
+      "required_skill": "hand_pull",
+      "fixed_min": 10,
+      "max_workers": 2,
+      "value_m2": 0.0
+    },
+    "slf_nymph": {"required_skill": "hand_pull", "fixed_min": 10, "max_workers": 2, "value_m2": 0.0},
+    "slf_adult": {"required_skill": "hand_pull", "fixed_min": 10, "max_workers": 2, "value_m2": 0.0},
+    "spotted_lanternfly": {"required_skill": "hand_pull", "fixed_min": 10, "max_workers": 2, "value_m2": 0.0}
+  },
+  "default": {
+    "required_skill": "hand_pull",
+    "setup_min": 10,
+    "min_per_m2": 0.8,
+    "max_workers": 3,
+    "value_m2": 0.0
+  }
+}

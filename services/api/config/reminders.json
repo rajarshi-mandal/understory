@@ -1,0 +1,41 @@
+{
+  "timezone": "America/New_York",
+  "revisit_counts_within_days": 14,
+  "rules": [
+    {
+      "id": "resprout-6-weeks",
+      "kind": "revisit_resprout",
+      "trigger": {"visit_action": "removed", "species": ["knotweed", "tree_of_heaven"]},
+      "due": {"days_after": 42},
+      "message": "Six weeks since the {species} here was removed ({visit_date}). Check for resprouts and cut or treat any new stems."
+    },
+    {
+      "id": "resprout-next-june",
+      "kind": "revisit_resprout",
+      "trigger": {"visit_action": "removed", "species": ["knotweed", "tree_of_heaven"]},
+      "due": {"next": "06-01", "min_days": 60},
+      "message": "First June since the {species} here was removed ({visit_date}). Look for root suckers and resprouts while they are small."
+    },
+    {
+      "id": "bittersweet-september",
+      "kind": "revisit_resprout",
+      "trigger": {"visit_action": "removed", "species": ["oriental_bittersweet"]},
+      "due": {"next": "09-01", "min_days": 60},
+      "message": "Bittersweet was removed here on {visit_date}. In September its fruit makes seedlings and missed vines easy to spot."
+    },
+    {
+      "id": "burning-bush-red",
+      "kind": "seasonal",
+      "trigger": {"species": ["burning_bush"], "no_activity_since": "08-01", "season": ["09-15", "11-10"]},
+      "due": {"on": "10-15"},
+      "message": "Burning bush is red now, the easiest it will be to spot all year. No visit since August."
+    },
+    {
+      "id": "fruiting",
+      "kind": "fruiting",
+      "trigger": {"phenology": "fruiting"},
+      "due": {"days_after": 0},
+      "message": "{Species} is fruiting. Remove it before birds spread the seeds."
+    }
+  ]
+}

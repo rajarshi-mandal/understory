@@ -1,0 +1,5 @@
+{
+ "source": "data/processed/lexington + Understory API",
+ "description": "Properties and trails from MassGIS and the Town of Lexington. 47 patches from the Understory API (GET /patches, 2026-10-18): steward-reviewed field records observed 2026-09-06 to 2026-10-17. Demo patches (ids demo-*) are bundled separately and hidden unless Settings shows them.",
+ "generated_at": "2026-10-18"
+}
